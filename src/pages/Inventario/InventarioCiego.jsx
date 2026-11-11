@@ -67,7 +67,7 @@ const InventarioCiego = () => {
           width: '100%',
           px: { xs: 1.5, md: 2 }
         }}>
-       { ["nancysamaniego", "ligiaparedes", "nancysamaniegouc", "ligiaparedesuc"].includes(!userLogin?.User ? "test" : userLogin?.User) && (
+       { ["juanvivar", "mauricioalvear", "mariacarvajal", "pablo-guaman", "danielaguirre", "nancysamaniego"].includes(userLogin?.User?.toLowerCase() ?? "") && (
          <Paper
           elevation={0}
           sx={{
