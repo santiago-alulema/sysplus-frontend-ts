@@ -114,10 +114,24 @@ import ControlProcesosMatriculacionPage from "@/pages/modulo-matriculacion/pages
 import MigracionExtractosPage from "@/pages/Modulo_Contabilidad/feature/extractos-bancarios/pages/MigracionExtractos.page";
 import ReporteExtractoBancariosPage from "@/pages/Modulo_Contabilidad/feature/extractos-bancarios/pages/ReporteExtractoBancarios.page";
 import SubirExtractosBancariosPage from "@/pages/Modulo_Contabilidad/feature/extractos-bancarios/pages/SubirExtractosBancarios.page";
+import NuevaOrdenCompraPage from "@/pages/Compras/NuevaOrdenCompraPage";
+import MisOrdenesCompraPage from "@/pages/Compras/MisOrdenesCompraPage";
+import BandejaAprobacionComprasPage from "@/pages/Compras/BandejaAprobacionComprasPage";
+import ContratosComprasPage from "@/pages/Compras/ContratosComprasPage";
+import ContabilidadComprasPage from "@/pages/Compras/ContabilidadComprasPage";
+import ConfiguracionComprasPage from "@/pages/Compras/ConfiguracionComprasPage";
 
 export const routes = [
 
   { path: "/", element: <Index /> },
+
+  // ====== Compras ======
+  { path: "/compras-nueva-orden", element: <NuevaOrdenCompraPage /> },
+  { path: "/compras-mis-solicitudes", element: <MisOrdenesCompraPage /> },
+  { path: "/compras-bandeja-aprobacion", element: <BandejaAprobacionComprasPage /> },
+  { path: "/compras-contratos", element: <ContratosComprasPage /> },
+  { path: "/compras-contabilidad", element: <ContabilidadComprasPage /> },
+  { path: "/compras-configuracion", element: <ConfiguracionComprasPage /> },
   { path: "/subir-inventario-open", element: <IndexSubirInventarioOpen /> },
   { path: "/premio-mastermoto", element: <RevisionPremiosIndex /> },
   { path: "/entregar-premio", element: <ConfirmarEntregaPremioCliente /> },
