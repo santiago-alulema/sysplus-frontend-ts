@@ -5,7 +5,7 @@ import { styled } from '@mui/material/styles';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
-        backgroundColor: "#ffe800",
+        backgroundColor: "#F7E733",
         color: "#171718",
     },
     [`&.${tableCellClasses.body}`]: {
@@ -23,7 +23,7 @@ const InfoLoteConfimacion = ({dataLotes = []}) => {
                 (<TableContainer component={Paper} >
                     <Table style={{ margin: '0px 0px 0px 0px' }} >
                         <TableHead>
-                            <TableRow style={{ backgroundColor: '#ffe800' }}>
+                            <TableRow style={{ backgroundColor: '#F7E733' }}>
                                 <StyledTableCell style={{ fontWeight: 'bold', padding: '6px', fontSize: '11px' }}>LOTE</StyledTableCell>
                                 <StyledTableCell style={{ fontWeight: 'bold', padding: '6px', fontSize: '11px' }}>RECAP</StyledTableCell>
                                 <StyledTableCell style={{ fontWeight: 'bold', padding: '6px', fontSize: '11px' }}>USUARIO</StyledTableCell>

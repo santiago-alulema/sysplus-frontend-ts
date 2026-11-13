@@ -34,7 +34,7 @@ export const InfoTotalesInventarioCard = ({
         borderRadius: 3,
         border: "1px solid",
         borderColor: "grey.200",
-        backgroundColor: "#fff",
+        backgroundColor: "background.paper",
         overflow: "hidden",
         transition: "all 0.25s ease",
 

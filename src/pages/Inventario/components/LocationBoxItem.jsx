@@ -39,7 +39,7 @@ const LocationBoxItem = ({ value, onChange, sxTextField }) => {
         borderRadius: 2,
         border: "1px solid #e0e0e0",
         height: "100%",
-        backgroundColor: "#ffffff",
+        backgroundColor: "var(--sp-superficie)",
       }}
     >
       <Typography

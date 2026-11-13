@@ -22,6 +22,8 @@ import CloseIcon from "@mui/icons-material/Close";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import * as MuiIcons from "@mui/icons-material";
+import logoSysplus from "@/assets/images/marcas/sysplus_logo_oscuro.png";
+import iconoSysplus from "@/assets/images/marcas/sysplus_icono_oscuro.png";
 
 // ===== Types =====
 export interface MenuItem {
@@ -46,15 +48,34 @@ interface SidebarLayoutProps {
   onMobileOpenChange?: (open: boolean) => void;
 }
 
-// ===== SYSPLUS palette (light-friendly) =====
+// ===== Paleta corporativa (el menú es oscuro en ambos modos, como el login) =====
+const AMARILLO = "#F7E733";
 const SYS_COLORS = {
-  sidebarBg: "#14253c", // fondo sidebar
-  sidebarText: "#ffffff", // texto sidebar
-  sidebarTextDim: "rgba(228,236,247,0.68)",
-  sidebarHover: "rgba(255,255,255,0.065)",
-  sidebarSelected: "rgba(255,255,255,0.14)",
-  appBarGrad: "linear-gradient(90deg, #14253c, #213b5a)", // fondo appbar
+  sidebarBg: "var(--sp-cromo)",
+  sidebarText: "#ECEEF1",
+  sidebarTextDim: "rgba(236,238,241,0.52)",
+  sidebarHover: "rgba(255,255,255,0.06)",
+  sidebarSelected: "rgba(247,231,51,0.12)",
+  appBarGrad: "var(--sp-cromo)",
   appBarText: "#ffffff",
+};
+
+/** Estilo del ítem activo: fondo con tinte amarillo, barra lateral e ícono amarillo. */
+const estiloSeleccionado = {
+  bgcolor: SYS_COLORS.sidebarSelected,
+  color: "#fff",
+  "&::before": {
+    content: '""',
+    position: "absolute",
+    left: -8,
+    top: 8,
+    bottom: 8,
+    width: 3,
+    borderRadius: 3,
+    bgcolor: AMARILLO,
+  },
+  "& .MuiListItemIcon-root": { color: AMARILLO },
+  "&:hover": { bgcolor: "rgba(247,231,51,0.16)" },
 };
 
 // ===== Helpers =====
@@ -140,10 +161,12 @@ export default function SidebarLayout({
 
   const DrawerContent = (
     <Box sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-      <Toolbar sx={{ justifyContent: "space-between", gap: 1 }}>
-        <Typography variant="h6" noWrap sx={{ color: SYS_COLORS.sidebarText, fontWeight: 700, fontSize: "1rem", letterSpacing: ".025em" }}>
-          {title}
-        </Typography>
+      <Toolbar sx={{ justifyContent: hoverOpen || !isDesktop ? "space-between" : "center", gap: 1, px: hoverOpen || !isDesktop ? 2 : 1 }}>
+        {hoverOpen || !isDesktop ? (
+          <Box component="img" src={logoSysplus} alt={title} sx={{ height: 30, display: "block" }} />
+        ) : (
+          <Box component="img" src={iconoSysplus} alt={title} sx={{ height: 28, display: "block", mx: "auto" }} />
+        )}
         <IconButton
           onClick={handleDrawerToggle}
           sx={{ display: { md: "none" }, color: SYS_COLORS.sidebarText }}
@@ -151,9 +174,9 @@ export default function SidebarLayout({
           <CloseIcon />
         </IconButton>
       </Toolbar>
-      <Divider sx={{ borderColor: "rgba(255,255,255,0.16)" }} />
+      <Divider sx={{ borderColor: "rgba(255,255,255,0.07)" }} />
 
-      <Box sx={{ flex: 1, overflowY: "auto" }}>
+      <Box sx={{ flex: 1, overflowY: "auto", overflowX: "hidden", py: 1, "&::-webkit-scrollbar-thumb": { backgroundColor: "rgba(255,255,255,0.12)" } }}>
         {Object.entries(sections).map(([section, items]) => {
           const isOpen = !!openSections[section];
           const isCompact = !hoverOpen;
@@ -161,7 +184,7 @@ export default function SidebarLayout({
           return (
             <List key={section} disablePadding>
               {hoverOpen && (
-                <ListItemButton onClick={() => toggleSection(section)} sx={{ px: 2, mx: 1, my: .35, borderRadius: 1.5 }}>
+                <ListItemButton onClick={() => toggleSection(section)} sx={{ px: 1.5, mx: 1, mt: 1, mb: .25, borderRadius: 1.5, minHeight: 34, "&:hover": { bgcolor: SYS_COLORS.sidebarHover } }}>
                   <ListItemText
                     primary={section}
                     primaryTypographyProps={{
@@ -173,9 +196,9 @@ export default function SidebarLayout({
                     }}
                   />
                   {isOpen ? (
-                    <ExpandLess htmlColor={SYS_COLORS.sidebarText} />
+                    <ExpandLess fontSize="small" htmlColor={SYS_COLORS.sidebarTextDim} />
                   ) : (
-                    <ExpandMore htmlColor={SYS_COLORS.sidebarText} />
+                    <ExpandMore fontSize="small" htmlColor={SYS_COLORS.sidebarTextDim} />
                   )}
                 </ListItemButton>
               )}
@@ -195,20 +218,25 @@ export default function SidebarLayout({
                           to={to}
                           selected={selected}
                           sx={{
-                            pl: isCompact ? 1 : 5,
+                            position: "relative",
+                            pl: isCompact ? 1 : 2,
                             mx: 1,
-                            my: .2,
+                            my: .25,
                             borderRadius: 1.5,
                             minHeight: 42,
-                            pr: isCompact ? 1 : 2,
-                            "&.Mui-selected": { bgcolor: SYS_COLORS.sidebarSelected },
+                            pr: isCompact ? 1 : 1.5,
+                            color: SYS_COLORS.sidebarText,
+                            transition: "background-color .15s ease",
+                            "& .MuiListItemIcon-root": { color: SYS_COLORS.sidebarTextDim },
                             "&:hover": { bgcolor: SYS_COLORS.sidebarHover },
+                            "&.Mui-selected": estiloSeleccionado,
+                            "&.Mui-selected:hover": { bgcolor: "rgba(247,231,51,0.16)" },
                           }}
                         >
                           <ListItemIcon
                             sx={{
                               minWidth: isCompact ? 0 : 20,
-                              mr: isCompact ? 0 : 1,
+                              mr: isCompact ? 0 : 1.5,
                               justifyContent: "center",
                               color: "inherit",
                             }}
@@ -218,7 +246,7 @@ export default function SidebarLayout({
                           <ListItemText
                             primary={item.cod_menu}
                             secondary={item.grupo_permiso}
-                            primaryTypographyProps={{ sx: { color: SYS_COLORS.sidebarText, fontSize: '13px' } }}
+                            primaryTypographyProps={{ sx: { color: selected ? "#fff" : SYS_COLORS.sidebarText, fontSize: '13px', fontWeight: selected ? 600 : 400 } }}
                             secondaryTypographyProps={{ sx: { color: SYS_COLORS.sidebarTextDim, fontSize: '10px' } }}
                             sx={{
                               opacity: isCompact ? 0 : 1,
@@ -235,6 +263,7 @@ export default function SidebarLayout({
                 <List dense>
                   {(() => {
                     const SectionIcon = getSectionIconComp(section);
+                    const seccionActiva = items.some((it) => location.pathname.startsWith(normalizePath(it.link)));
                     const handleOpenSection = () => {
                       setHoverOpen(true);
                       setOpenSections(o => ({ ...o, [section]: true }));
@@ -250,7 +279,10 @@ export default function SidebarLayout({
                             my: .25,
                             borderRadius: 1.5,
                             justifyContent: "center",
-                            "&:hover": { bgcolor: SYS_COLORS.sidebarHover },
+                            minHeight: 40,
+                            color: seccionActiva ? AMARILLO : SYS_COLORS.sidebarTextDim,
+                            bgcolor: seccionActiva ? SYS_COLORS.sidebarSelected : "transparent",
+                            "&:hover": { bgcolor: SYS_COLORS.sidebarHover, color: seccionActiva ? AMARILLO : "#fff" },
                           }}
                         >
                           <ListItemIcon sx={{ minWidth: 0, justifyContent: "center", color: "inherit" }}>
@@ -285,6 +317,25 @@ export default function SidebarLayout({
             </List>
           );
         })}
+      </Box>
+
+      {/* Pie del menú */}
+      <Box
+        sx={{
+          px: 2,
+          py: 1.5,
+          borderTop: "1px solid rgba(255,255,255,0.07)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: hoverOpen || !isDesktop ? "flex-start" : "center",
+          gap: 1,
+          color: SYS_COLORS.sidebarTextDim,
+          fontSize: 11,
+          whiteSpace: "nowrap",
+        }}
+      >
+        <Box sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: AMARILLO, flexShrink: 0 }} />
+        {(hoverOpen || !isDesktop) && <span>SysPlus 2.0 · Grupo 1</span>}
       </Box>
 
       {/* Footer opcional con usuario */}
@@ -350,9 +401,10 @@ export default function SidebarLayout({
           "& .MuiDrawer-paper": {
             width: drawerWidth,
             bgcolor: SYS_COLORS.sidebarBg,
+            backgroundImage: "none",
             color: SYS_COLORS.sidebarText,
+            borderRight: 0,
           },
-          "& .MuiListItemIcon-root": { color: "inherit" },
         }}
       >
         {DrawerContent}
@@ -371,21 +423,17 @@ export default function SidebarLayout({
                 easing: t.transitions.easing.sharp,
                 duration: t.transitions.duration.leavingScreen,
               }),
-            background: "linear-gradient(180deg, #0a192f 80%, rgb(22, 39, 85) 95%)",
+            background: SYS_COLORS.sidebarBg,
             color: SYS_COLORS.sidebarText,
-            borderRight: 0,
+            borderRight: "1px solid rgba(255,255,255,0.06)",
+            boxShadow: hoverOpen ? "8px 0 30px rgba(0,0,0,0.25)" : "none",
+            overflowX: "hidden",
           },
           "& .MuiListItemIcon-root": {
-            color: "inherit",
             minWidth: 0,
             justifyContent: "center",
           },
-          "& .MuiListItemButton-root.Mui-selected": {
-            bgcolor: SYS_COLORS.sidebarSelected,
-          },
-          "& .MuiListItemButton-root:hover": {
-            bgcolor: SYS_COLORS.sidebarHover,
-          },
+
         }}
       >
         {DrawerContent}

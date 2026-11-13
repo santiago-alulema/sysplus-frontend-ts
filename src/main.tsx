@@ -3,8 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'   // <-- importa BrowserRouter
 import { AuthProvider } from '@/Context/AuthContext'
 import './themes/global.css'
-import { CssBaseline, ThemeProvider } from '@mui/material'
-import theme from './helpers/TypeThemes'
+import { ColorModeProvider } from './Context/ColorModeContext'
 import AppRoutes from './helpers/AppRoutes'
 import { LocalizationProvider } from '@mui/x-date-pickers'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
@@ -21,10 +20,9 @@ createRoot(document.getElementById('root')!).render(
       <LoadingContextProvider>
     <BrowserRouter>                      
       <AuthProvider>
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
+        <ColorModeProvider>
           <AppRoutes />
-        </ThemeProvider>
+        </ColorModeProvider>
       </AuthProvider>
     </BrowserRouter>
     </LoadingContextProvider>

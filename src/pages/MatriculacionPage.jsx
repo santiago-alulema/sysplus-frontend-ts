@@ -245,7 +245,7 @@ const MatriculacionPage = () => {
                         >
                             <Typography textAlign='center'>4.- REPORTES</Typography>
                         </AccordionSummary>
-                        <AccordionDetails style={{ backgroundColor: 'white' }}>
+                        <AccordionDetails style={{ backgroundColor: 'var(--sp-superficie)' }}>
                             <Stack spacing={{ xs: 2, sm: 2 }} justifyContent="center" alignItems="center" direction="row">
                                 <Button variant="contained"
                                     onClick={(e) => GenerarArchivoSri(e, 'RP_EXCEL')}

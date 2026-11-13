@@ -1,116 +1,113 @@
+/* =====================================================================
+   SysPlus · estilos globales
+   Los colores salen de variables --sp-* que se actualizan al cambiar
+   entre modo claro y oscuro (ver helpers/TypeThemes.jsx).
+   Los valores de abajo son solo el respaldo antes de que cargue React.
+   ===================================================================== */
 
-:root{
-  --brand: #2563eb;
-  --brand-600:#2563eb;
-  --brand-700:#1d4ed8;
-  --bg:#ffffff;
-  --surface:#ffffff;
-  --navbarcolor: #221f1f;
-  --surface-2:#f3f4f6;
-  --text:#1f2937;
-  --textBlanco:#ffffff;
-  --muted:#6b7280;
-  --border:#686868;
-  --radius:12px;
-  --shadow-1:0 1px 3px rgba(0,0,0,.08);
-  --shadow-2:0 6px 16px rgba(0,0,0,.10);
-  --focus:0 0 0 3px rgba(37,99,235,.25);
+:root,
+:root[data-theme="light"] {
+  --sp-fondo: #F4F5F7;
+  --sp-superficie: #FFFFFF;
+  --sp-superficie-2: #F8F9FA;
+  --sp-borde: #E3E6EA;
+  --sp-borde-suave: #EDF0F2;
+  --sp-texto: #15181D;
+  --sp-texto-suave: #5F6670;
+  --sp-texto-tenue: #8A9099;
+  --sp-hover: rgba(21, 24, 29, 0.04);
+  --sp-seleccion: rgba(247, 231, 51, 0.20);
+  --sp-sombra: 0 1px 2px rgba(16, 18, 22, 0.04), 0 4px 16px rgba(16, 18, 22, 0.06);
+  --sp-cromo: #15181D;
+  --sp-amarillo: #F7E733;
+  --sp-tinta: #15181D;
+  --sp-acento: #15181D;
+  --sp-fila-hover: rgba(247, 231, 51, 0.11);
+  --sp-acento-texto: #FFFFFF;
 }
 
-.container{ width:min(100%,1200px); margin-inline:auto; padding-inline:clamp(16px,3vw,24px); }
+:root[data-theme="dark"] {
+  --sp-fondo: #0E1013;
+  --sp-superficie: #171A1F;
+  --sp-superficie-2: #1C2026;
+  --sp-borde: #2A2F36;
+  --sp-borde-suave: #23272D;
+  --sp-texto: #ECEEF1;
+  --sp-texto-suave: #A3AAB4;
+  --sp-texto-tenue: #737A84;
+  --sp-hover: rgba(255, 255, 255, 0.04);
+  --sp-seleccion: rgba(247, 231, 51, 0.12);
+  --sp-sombra: 0 1px 2px rgba(0, 0, 0, 0.30), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --sp-cromo: #121418;
+  --sp-acento: #F7E733;
+  --sp-fila-hover: rgba(247, 231, 51, 0.06);
+  --sp-acento-texto: #15181D;
+}
 
-.css-zjolfs-MuiTable-root.Table-table {
-  table-layout: auto !important;     
-  border-collapse: collapse !important; 
+/* Alias de las variables anteriores (por compatibilidad) */
+:root {
+  --brand: var(--sp-acento);
+  --brand-600: var(--sp-acento);
+  --brand-700: var(--sp-acento);
+  --bg: var(--sp-fondo);
+  --surface: var(--sp-superficie);
+  --navbarcolor: var(--sp-cromo);
+  --surface-2: var(--sp-superficie-2);
+  --text: var(--sp-texto);
+  --textBlanco: #ffffff;
+  --muted: var(--sp-texto-suave);
+  --border: var(--sp-borde);
+  --radius: 12px;
+  --shadow-1: var(--sp-sombra);
+  --shadow-2: var(--sp-sombra);
+  --focus: 0 0 0 3px rgba(247, 231, 51, .45);
 }
-.MuiTypography-root{
-  color: #ffffff;
-}
+
+.container { width: min(100%, 1200px); margin-inline: auto; padding-inline: clamp(16px, 3vw, 24px); }
+
 .MuiPaper-root {
-  box-shadow:
-    0 2px 5px rgba(0,0,0,0.18),
-    0 4px 10px rgba(0,0,0,0.2) !important;
+  box-shadow: var(--sp-sombra) !important;
 }
 
-.titleBasePage{
-  color: #475569;
+/* Título de BasePage */
+.titleBasePage {
+  color: var(--sp-texto);
+  letter-spacing: -.01em;
 }
 
-.MuiCardContent-root{
-  padding: 2220;
-  margin: -500;
+/* ====== Tablas (separador por fila, sin bordes laterales) ====== */
+table { border: none !important; }
+
+td,
+th {
+  border: none !important;
+  border-bottom: 1px solid var(--sp-borde-suave) !important;
 }
 
+thead th { border-bottom: 1px solid var(--sp-borde) !important; }
 
+tbody tr:last-child td { border-bottom: none !important; }
 
-
-/* Quita todos los bordes laterales y superiores, pero mantiene un separador por fila */
-table {
-  border: none !important;             /* sin marco exterior */
-}
-
- td,
- th {
-  border: none !important;             /* resetea */
-  border-bottom: 1px solid rgba(0,0,0,0.10) !important; /* 👈 separador por fila */
-}
-
-/* Header un poco más marcado */
- thead th {
-  border-bottom: 1px solid rgba(0,0,0,0.18) !important;
-}
-
-/* Última fila sin línea extra */
- tbody tr:last-child td {
-  border-bottom: none !important;
-}
-
-/* Fuerza que todas las tablas del Grid usen ancho fijo */
+/* Grid DevExpress: ancho fijo y sin columna "stub" */
 .css-zjolfs-MuiTable-root.Table-table {
-  table-layout: fixed !important;     
-  border-collapse: collapse !important; 
-  width: 100% !important; /* asegura ocupar todo el contenedor */
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
 }
+.css-zjolfs-MuiTable-root.Table-table colgroup col:last-child { display: none !important; }
 
-/* Asegura que no aparezca columna “stub” */
-.css-zjolfs-MuiTable-root.Table-table colgroup col:last-child {
-  display: none !important;
-}
-
-/* Quita todos los bordes laterales y superiores, pero mantiene un separador por fila */
-.tablaNueva table {
-  border: none !important;             /* sin marco exterior */
-}
-
+.tablaNueva table { border: none !important; }
 .tablaNueva td,
 .tablaNueva th {
-  border: none !important;             /* resetea */
-  border-bottom: 1px solid rgba(0,0,0,0.10) !important; /* 👈 separador por fila */
+  border: none !important;
+  border-bottom: 1px solid var(--sp-borde-suave) !important;
 }
-
-/* Header un poco más marcado */
-.tablaNueva thead th {
-  border-bottom: 1px solid rgba(0,0,0,0.18) !important;
-}
-
-/* Última fila sin línea extra */
-.tablaNueva tbody tr:last-child td {
-  border-bottom: none !important;
-}
-
-
-
-
-
-
-
-
+.tablaNueva thead th { border-bottom: 1px solid var(--sp-borde) !important; }
+.tablaNueva tbody tr:last-child td { border-bottom: none !important; }
 
 /* ====== Tabla base ====== */
 .TableWrapper,
-.TableWrapper * {
-  box-sizing: border-box;
-}
+.TableWrapper * { box-sizing: border-box; }
 
 .MuiTable-root.Table-table,
 .Table-table {
@@ -118,172 +115,146 @@ table {
   min-width: 100% !important;
   border-collapse: separate;
   border-spacing: 0;
-  background: var(--surface, #fff);
-  border-radius: var(--radius, 12px);
-  box-shadow: var(--shadow-1, 0 1px 3px rgba(0,0,0,.08));
+  background: var(--sp-superficie);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
-/* ====== Encabezado (sticky + estilo) ====== */
+/* Encabezado (sticky) */
 .MuiTableHead-root th,
 .Table-table thead th {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: linear-gradient(
-    180deg,
-    var(--surface, #fff),
-    rgba(255,255,255,0.92)
-  );
-  backdrop-filter: saturate(180%) blur(8px);
+  background: var(--sp-superficie);
   font-weight: 700;
-  color: var(--text, #1f2937);
+  color: var(--sp-texto);
   letter-spacing: .2px;
-  border-bottom: 1px solid var(--border, #e5e7eb);
+  border-bottom: 1px solid var(--sp-borde);
   padding: 8px 12px;
   white-space: nowrap;
 }
 
-.MuiTableHead-root tr:first-of-type th:first-of-type {
-  border-top-left-radius: var(--radius, 12px);
-}
-.MuiTableHead-root tr:first-of-type th:last-of-type {
-  border-top-right-radius: var(--radius, 12px);
-}
+.MuiTableHead-root tr:first-of-type th:first-of-type { border-top-left-radius: var(--radius); }
+.MuiTableHead-root tr:first-of-type th:last-of-type { border-top-right-radius: var(--radius); }
 
 .Table-table td,
 .Table-table th {
   font-size: 13.5px;
-  color: var(--text, #1f2937);
+  color: var(--sp-texto);
   padding: 8px 12px;
-  border-bottom: 1px solid var(--border, #e5e7eb);
+  border-bottom: 1px solid var(--sp-borde-suave);
   vertical-align: middle;
 }
 
-/* Alineación centrada para celdas marcadas */
 .TableCell-cellCenterAlign,
 .CellLayout-cellCenter,
-.Content-alignCenter {
-  text-align: center !important;
-}
+.Content-alignCenter { text-align: center !important; }
 
-.MuiTableBody-root tr:nth-of-type(odd) {
-  background-color: var(--surface-2, #f8fafc);
-}
-.MuiTableBody-root tr:hover {
-  background-color: rgba(0,0,0,0.05);
-}
+/* Cebra sutil y hover con toque de marca */
+.MuiTableBody-root tr:nth-of-type(odd) { background-color: var(--sp-superficie-2); }
+.MuiTableBody-root tr:hover { background-color: var(--sp-fila-hover); }
 
+/* Filtros del grid */
 .TableFilterCell-cell .MuiInputBase-root {
-  background: #fff;
+  background: var(--sp-superficie);
   border-radius: 8px;
 }
-.TableFilterCell-cell .MuiOutlinedInput-notchedOutline {
-  border-color: var(--border, #e5e7eb) !important;
-}
-.TableFilterCell-cell .MuiInputBase-input {
-  padding: 6px 10px;
-  font-size: 13px;
-}
-.TableFilterCell-cell .MuiSvgIcon-root {
-  opacity: .75;
-}
+.TableFilterCell-cell .MuiOutlinedInput-notchedOutline { border-color: var(--sp-borde) !important; }
+.TableFilterCell-cell .MuiInputBase-input { padding: 6px 10px; font-size: 13px; }
+.TableFilterCell-cell .MuiSvgIcon-root { opacity: .75; }
 
-/* ====== Toolbar / SearchPanel ====== */
+/* Toolbar / SearchPanel */
 .DxToolbar-root,
-.MuiToolbar-root {
-  background: transparent;
-}
-.MuiInputBase-root.MuiOutlinedInput-root {
-  border-radius: 10px;
-}
+.MuiToolbar-root { background: transparent; }
+.MuiInputBase-root.MuiOutlinedInput-root { border-radius: 10px; }
 
-.TableStubCell-cell {
-  background: transparent;
-  border-bottom: none;
-}
+.TableStubCell-cell { background: transparent; border-bottom: none; }
 
-.TableNoDataCell-textContainer {
-  padding: 24px 16px;
-}
-.TableNoDataCell-text {
-  color: var(--muted, #6b7280);
-  font-weight: 600;
-}
+.TableNoDataCell-textContainer { padding: 24px 16px; }
+.TableNoDataCell-text { color: var(--sp-texto-suave); font-weight: 600; }
 
 .TableWrapper {
   overflow-x: auto;
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: var(--radius, 12px);
-  box-shadow: var(--shadow-2, 0 6px 16px rgba(0,0,0,.10));
-  background: var(--surface, #fff);
+  border: 1px solid var(--sp-borde);
+  border-radius: var(--radius);
+  background: var(--sp-superficie);
   scrollbar-width: thin;
 }
-.TableWrapper::-webkit-scrollbar {
-  height: 10px;
-}
-.TableWrapper::-webkit-scrollbar-thumb {
-  background: rgba(0,0,0,0.2);
-  border-radius: 8px;
-}
+.TableWrapper::-webkit-scrollbar { height: 10px; }
+.TableWrapper::-webkit-scrollbar-thumb { background: var(--sp-borde); border-radius: 8px; }
 
 @media (max-width: 900px) {
   .Table-table td,
-  .Table-table th {
-    font-size: 12.5px;
-    padding: 6px 10px;
-  }
+  .Table-table th { font-size: 12.5px; padding: 6px 10px; }
 }
 @media (max-width: 600px) {
   .Table-table td,
-  .Table-table th {
-    font-size: 12px;
-    padding: 6px 8px;
-  }
-  .MuiTableHead-root th {
-    white-space: nowrap;
-  }
+  .Table-table th { font-size: 12px; padding: 6px 8px; }
+  .MuiTableHead-root th { white-space: nowrap; }
 }
 
-.Table-table th .Title-title {
-  font-size: 13.5px;
-  line-height: 1.2;
-}
+.Table-table th .Title-title { font-size: 13.5px; line-height: 1.2; }
 
 @media (max-width: 480px) {
-  .TableFilterCell-cell .MuiInputBase-input {
-    font-size: 12px;
-    padding: 5px 8px;
-  }
+  .TableFilterCell-cell .MuiInputBase-input { font-size: 12px; padding: 5px 8px; }
 }
 
-
-.testWhite{
-  color:#f8fafc !important;
+/* Paginación del grid DevExpress */
+.Pagination-button.MuiButton-root {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  margin: 0 2px;
+  border-radius: 8px;
+  background-color: transparent !important;
+  color: var(--sp-texto) !important;
+  font-weight: 600;
+  box-shadow: none !important;
 }
-.css-visczl-MuiTypography-root{
-  color:#f8fafc !important;
+.Pagination-button.MuiButton-root:hover { background-color: var(--sp-hover) !important; }
+.Pagination-activeButton.MuiButton-root,
+.Pagination-activeButton.MuiButton-root:hover {
+  background-color: var(--sp-acento) !important;
+  color: var(--sp-acento-texto) !important;
+}
+.Pagination-text,
+.PageSizeSelector-label { color: var(--sp-texto-suave) !important; }
+
+/* Las alertas no llevan sombra de tarjeta */
+.MuiAlert-root { box-shadow: none !important; }
+
+/* ====== Utilidades heredadas ====== */
+.testWhite { color: #f8fafc !important; }
+
+.MuiTypography-subtitle1,
+.css-visczl-MuiTypography-root,
+.css-13e0ill-MuiTypography-root {
+  color: var(--sp-texto-suave) !important;
 }
 
+/* Cuadros de alerta (sweetalert2) acordes al modo */
+:root[data-theme="dark"] .swal2-popup {
+  background: var(--sp-superficie);
+  color: var(--sp-texto);
+  border: 1px solid var(--sp-borde);
+}
+:root[data-theme="dark"] .swal2-title,
+:root[data-theme="dark"] .swal2-html-container { color: var(--sp-texto); }
+.swal2-styled.swal2-confirm {
+  background-color: var(--sp-acento) !important;
+  color: var(--sp-superficie) !important;
+}
+:root[data-theme="dark"] .swal2-styled.swal2-confirm { color: #15181D !important; }
 
-/* .css-hwu1hn-MuiButtonBase-root-MuiButton-root{
-  color: white !important;
-} */
-
-.css-visczl-MuiTypography-root{
-  color: #686868 !important;
+/* Notificaciones (react-toastify) */
+:root[data-theme="dark"] .Toastify__toast--default,
+:root[data-theme="dark"] .Toastify__toast-theme--light {
+  background: var(--sp-superficie);
+  color: var(--sp-texto);
 }
 
-
-.MuiTypography-subtitle1{
-  color: #686868 !important;
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; }
 }
-
-.css-13e0ill-MuiTypography-root{
-  color: #686868 !important;
-}
-
-
-/* .css-1xw25gu-MuiButtonBase-root-MuiButton-root{
-  background: white !important;
-} */

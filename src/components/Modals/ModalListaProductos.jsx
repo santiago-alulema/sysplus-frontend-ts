@@ -44,7 +44,7 @@ const ModalListaProductos = ({ open, setOpen, titulo, listaProducto, productoSel
                     </Typography>
                     <div style={{ overflowY: 'auto', maxHeight: '520px', position: 'relative' }}>
                         <table style={{ width: '100%', border: '2', textAlign: 'center' }}>
-                            <thead style={{ position: 'sticky', top: '0', zIndex: '1', background: '#fff' }}>
+                            <thead style={{ position: 'sticky', top: '0', zIndex: '1', background: 'var(--sp-superficie)' }}>
                                 <tr>
                                     <th>CODIGO</th>
                                     <th>DESCRIPCION</th>

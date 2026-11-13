@@ -151,7 +151,7 @@ const SolicitudApropiacion = () => {
 
     const StyledTableCell = styled(TableCell)(({ theme }) => ({
         [`&.${tableCellClasses.head}`]: {
-            backgroundColor: "#ffe800",
+            backgroundColor: "#F7E733",
             color: "#171718",
         },
         [`&.${tableCellClasses.body}`]: {

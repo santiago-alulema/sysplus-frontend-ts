@@ -1,21 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/src/assets/images/Logo.png" />
+  <link rel="icon" type="image/png" href="/src/assets/images/marcas/sysplus_icono_claro.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
 
   <!-- MODULOS EXTERNOS-->
   <link rel="stylesheet" href="https://comprobantes.mastermoto.com.ec/micro-frontends/comprobantes-pagos/modulo-comprobante-pagos-scan.css" />
   <link rel="stylesheet" href="https://comprobantes.mastermoto.com.ec/micro-frontends/modulo-matriculacion/modulo-matriculacion.css" />
 
-  <title>SYSPLUS TI</title>
+  <title>SysPlus</title>
+
+  <!-- Aplica el modo claro/oscuro guardado antes de pintar (evita parpadeo) -->
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem('sysplus-modo-color');
+        if (m !== 'light' && m !== 'dark') {
+          m = 'light';
+        }
+        document.documentElement.setAttribute('data-theme', m);
+        document.documentElement.style.colorScheme = m;
+        document.documentElement.style.backgroundColor = m === 'dark' ? '#0E1013' : '#F4F5F7';
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
 <body>
@@ -27,4 +42,4 @@
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
-</html>
+</html>

@@ -117,11 +117,15 @@ const HeaderBasePage: React.FC<HeaderBasePageProps> = ({
                         <Tooltip title={"retornar"}>
                             <IconButton
                                 onClick={handleBack}
-                                style={{
-                                    backgroundColor: '#1976D2',
+                                sx={{
+                                    bgcolor: 'primary.main',
+                                    color: 'primary.contrastText',
                                     borderRadius: '50%',
-                                    color: 'white',
-                                    marginRight: '10px'
+                                    mr: '10px',
+                                    width: 34,
+                                    height: 34,
+                                    transition: 'background-color .2s ease, transform .2s ease',
+                                    '&:hover': { bgcolor: 'primary.light', transform: 'translateX(-2px)' },
                                 }}
                             >
                                 <ArrowBackIosRoundedIcon fontSize="small" />

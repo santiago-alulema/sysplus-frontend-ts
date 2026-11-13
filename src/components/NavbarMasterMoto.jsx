@@ -7,7 +7,7 @@ const NavbarMasterMoto = (props) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: '#ffe800',
+        backgroundColor: '#F7E733',
         color: '#000000',
         paddingLeft: '50px',
         paddingRight: '50px'

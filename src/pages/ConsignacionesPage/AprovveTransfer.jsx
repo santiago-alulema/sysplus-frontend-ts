@@ -31,7 +31,7 @@ const AprovveTransfer = () => {
 
                 <Grid item sx={12} lg={12}>
                     <table style={{ width: '100%', border: '2', textAlign: 'center' }}>
-                        <thead style={{ position: 'sticky', top: '0', zIndex: '1', background: '#fff', textAlign: 'center' }}>
+                        <thead style={{ position: 'sticky', top: '0', zIndex: '1', background: 'var(--sp-superficie)', textAlign: 'center' }}>
                             <tr className='tableheader'>
                                 <th>NOMBRE</th>
                                 <th>MOTOR</th>

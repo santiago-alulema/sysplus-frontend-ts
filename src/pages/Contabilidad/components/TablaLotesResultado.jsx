@@ -15,7 +15,7 @@ const blink = keyframes`
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
-      backgroundColor: '#ffe800',
+      backgroundColor: '#F7E733',
       color: '#171718',
       fontWeight: 'bold',
       width: '50%',
@@ -170,7 +170,7 @@ const TablaLotesResultado = ({
                                                 sx={{
                                                     width: 25,
                                                     height: 25,
-                                                    color: isSelected ? '#4CAF50' : '#ffe800'
+                                                    color: isSelected ? '#4CAF50' : '#F7E733'
                                                 }}>
                                                 <PlaylistAddCheckCircleIcon />
                                             </IconButton>

@@ -1,6 +1,6 @@
 import React, { createContext, useState, ReactNode, useContext } from 'react';
 import { Backdrop, Box, CircularProgress } from '@mui/material';
-import logo from '@/assets/images/LogoOriginal.png';
+import logo from '@/assets/images/marcas/sysplus_icono_claro.png';
 
 interface LoadingContextType {
     showLoading: boolean;
@@ -31,12 +31,13 @@ export const LoadingContextProvider: React.FC<LoadingContextProviderProps> = ({ 
         <LoadingContext.Provider value={{ showLoading, startLoading, stopLoading }}>
             <Backdrop
                 sx={{
-                    color: '#fff',
+                    color: '#F7E733',
                     zIndex: (theme) => theme.zIndex.modal + 1,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                    backgroundColor: 'rgba(14, 16, 19, 0.72)',
+                    backdropFilter: 'blur(3px)',
                 }}
                 open={showLoading}
             >
@@ -66,16 +67,16 @@ export const LoadingContextProvider: React.FC<LoadingContextProviderProps> = ({ 
                         backgroundColor: 'white',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'left',
-                        boxShadow: '0 0 8px rgba(0,0,0,0.2)',
+                        justifyContent: 'center',
+                        boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
                     }}>
                         <Box
                             component="img"
                             src={logo}
                             alt="logo"
                             sx={{
-                                width: '80%',
-                                height: '80%',
+                                width: '60%',
+                                height: '60%',
                                 objectFit: 'contain',
                             }}
                         />
@@ -92,4 +93,4 @@ export const useLoading = () => {
         throw new Error('useLoading debe usarse dentro de un LoadingContextProvider');
     }
     return context;
-};
+};

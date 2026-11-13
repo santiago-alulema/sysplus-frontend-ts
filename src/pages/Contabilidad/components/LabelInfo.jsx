@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material'
 import React from 'react'
 
-const LabelInfo = ({ title = "", information = "", fontSize = 11, colorTitle = 'textSecondary', colorLetters = "#ffe800" }) => {
+const LabelInfo = ({ title = "", information = "", fontSize = 11, colorTitle = 'textSecondary', colorLetters = "#F7E733" }) => {
     return (
         <>
             <Box

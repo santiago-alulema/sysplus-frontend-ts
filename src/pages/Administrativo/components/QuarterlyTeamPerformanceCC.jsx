@@ -77,9 +77,9 @@ const QuarterlyTeamPerformanceCC = (props) => {
                             <YAxis />
                             <Tooltip />
                             <Legend />
-                            <Bar dataKey="value" fill="#8884d8" style={{ color: '#ffe800' }} color='#ffe800' />
+                            <Bar dataKey="value" fill="#8884d8" style={{ color: '#F7E733' }} color='#F7E733' />
                             <LineChart data={data}>
-                                <Line type="monotone" dataKey="AGENCIAS" stroke="#ffe800" color='#ffe800' />
+                                <Line type="monotone" dataKey="AGENCIAS" stroke="#F7E733" color='#F7E733' />
                             </LineChart>
                         </BarChart>
                     </ResponsiveContainer>

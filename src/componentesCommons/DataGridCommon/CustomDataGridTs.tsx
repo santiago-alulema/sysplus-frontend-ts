@@ -732,9 +732,10 @@ const CustomDataGridTs = <T extends object,>({
         <TableHeaderRow.Cell
           {...props}
           style={{
-            backgroundColor: 'white',
-            borderBottom: '1px solid #e6ebf2',
-            borderRight: '1px solid #edf1f5',
+            backgroundColor: 'var(--sp-superficie)',
+            color: 'var(--sp-texto)',
+            borderBottom: '1px solid var(--sp-borde)',
+            borderRight: '1px solid var(--sp-borde-suave)',
             padding: '12px 10px',
             textAlign: alignment,
             fontWeight: 'bold',
@@ -825,8 +826,8 @@ const CustomDataGridTs = <T extends object,>({
         props.column as DataGridColumn<T>;
 
       const filterCellStyle: CSSProperties = {
-        backgroundColor: 'white',
-        borderBottom: '1px solid #e6ebf2',
+        backgroundColor: 'var(--sp-superficie)',
+        borderBottom: '1px solid var(--sp-borde)',
         flexDirection:
           iconDirectionFilter === 'end'
             ? 'row-reverse'
@@ -877,14 +878,15 @@ const CustomDataGridTs = <T extends object,>({
         padding: 0,
         width: '100%',
         overflow: 'hidden',
-        border: '1px solid #e2e8f0',
+        border: '1px solid var(--sp-borde)',
         borderRadius: '12px',
         boxShadow: 'none',
 
         '& .MuiTable-root thead .MuiTableCell-head': {
-          backgroundColor: '#ffffff',
-          borderBottom: '1px solid #e6ebf2',
-          borderRight: '1px solid #edf1f5',
+          backgroundColor: 'var(--sp-superficie)',
+          color: 'var(--sp-texto)',
+          borderBottom: '1px solid var(--sp-borde)',
+          borderRight: '1px solid var(--sp-borde-suave)',
           fontSize:
             'clamp(0.825rem, 0.650rem + 0.25vi, 2.75rem) !important',
           fontWeight: 'bold'
@@ -981,4 +983,4 @@ const CustomDataGridTs = <T extends object,>({
   );
 };
 
-export default CustomDataGridTs;
+export default CustomDataGridTs;
