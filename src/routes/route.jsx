@@ -120,10 +120,14 @@ import BandejaAprobacionComprasPage from "@/pages/Compras/BandejaAprobacionCompr
 import ContratosComprasPage from "@/pages/Compras/ContratosComprasPage";
 import ContabilidadComprasPage from "@/pages/Compras/ContabilidadComprasPage";
 import ConfiguracionComprasPage from "@/pages/Compras/ConfiguracionComprasPage";
+import DispositivoMarcacionPage from "@/pages/TalentoHumano/DispositivoMarcacion/DispositivoMarcacionPage";
 
 export const routes = [
 
   { path: "/", element: <Index /> },
+
+  // ====== Talento Humano ======
+  { path: "/th-dispositivo-marcacion", element: <DispositivoMarcacionPage /> },
 
   // ====== Compras ======
   { path: "/compras-nueva-orden", element: <NuevaOrdenCompraPage /> },
