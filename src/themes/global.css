@@ -254,6 +254,70 @@ tbody tr:last-child td { border-bottom: none !important; }
   color: var(--sp-texto);
 }
 
+/* =====================================================================
+   Campos de texto en modo oscuro
+   Se fuerzan con !important porque hay hojas de estilo externas
+   (micro-frontends) que pintan los inputs con colores claros fijos.
+   Lo que esté dentro de .sp-forzar-claro (login) conserva su diseño.
+   ===================================================================== */
+:root[data-theme="dark"] .MuiInputBase-root:not(.sp-forzar-claro .MuiInputBase-root) {
+  color: var(--sp-texto) !important;
+}
+:root[data-theme="dark"] .MuiOutlinedInput-root:not(.sp-forzar-claro .MuiOutlinedInput-root),
+:root[data-theme="dark"] .MuiFilledInput-root:not(.sp-forzar-claro .MuiFilledInput-root) {
+  background-color: var(--sp-superficie-2) !important;
+}
+:root[data-theme="dark"] .MuiInputBase-input:not(.sp-forzar-claro .MuiInputBase-input) {
+  color: var(--sp-texto) !important;
+  -webkit-text-fill-color: var(--sp-texto) !important;
+  background-color: transparent !important;
+  caret-color: var(--sp-amarillo);
+}
+:root[data-theme="dark"] .MuiInputBase-input:not(.sp-forzar-claro .MuiInputBase-input)::placeholder {
+  color: var(--sp-texto-tenue) !important;
+  -webkit-text-fill-color: var(--sp-texto-tenue) !important;
+  opacity: 1 !important;
+}
+:root[data-theme="dark"] .MuiInputBase-input.Mui-disabled:not(.sp-forzar-claro .MuiInputBase-input) {
+  color: var(--sp-texto-tenue) !important;
+  -webkit-text-fill-color: var(--sp-texto-tenue) !important;
+}
+:root[data-theme="dark"] .MuiOutlinedInput-root:not(.sp-forzar-claro .MuiOutlinedInput-root) .MuiOutlinedInput-notchedOutline {
+  border-color: var(--sp-borde) !important;
+}
+:root[data-theme="dark"] .MuiOutlinedInput-root:not(.sp-forzar-claro .MuiOutlinedInput-root):hover .MuiOutlinedInput-notchedOutline {
+  border-color: #4A515A !important;
+}
+:root[data-theme="dark"] .MuiOutlinedInput-root.Mui-focused:not(.sp-forzar-claro .MuiOutlinedInput-root) .MuiOutlinedInput-notchedOutline {
+  border-color: var(--sp-amarillo) !important;
+}
+:root[data-theme="dark"] .MuiOutlinedInput-root.Mui-error:not(.sp-forzar-claro .MuiOutlinedInput-root) .MuiOutlinedInput-notchedOutline {
+  border-color: #f44336 !important;
+}
+:root[data-theme="dark"] .MuiFormLabel-root:not(.sp-forzar-claro .MuiFormLabel-root) {
+  color: var(--sp-texto-suave) !important;
+}
+:root[data-theme="dark"] .MuiFormLabel-root.Mui-focused:not(.sp-forzar-claro .MuiFormLabel-root) {
+  color: var(--sp-amarillo) !important;
+}
+:root[data-theme="dark"] .MuiFormLabel-root.Mui-error:not(.sp-forzar-claro .MuiFormLabel-root) {
+  color: #f44336 !important;
+}
+:root[data-theme="dark"] .MuiFormHelperText-root:not(.Mui-error):not(.sp-forzar-claro .MuiFormHelperText-root) {
+  color: var(--sp-texto-tenue) !important;
+}
+:root[data-theme="dark"] .MuiInputAdornment-root:not(.sp-forzar-claro .MuiInputAdornment-root),
+:root[data-theme="dark"] .MuiInputAdornment-root:not(.sp-forzar-claro .MuiInputAdornment-root) .MuiSvgIcon-root,
+:root[data-theme="dark"] .MuiSelect-icon:not(.sp-forzar-claro .MuiSelect-icon),
+:root[data-theme="dark"] .MuiAutocomplete-endAdornment .MuiSvgIcon-root {
+  color: var(--sp-texto-suave) !important;
+}
+/* Autocompletado del navegador (Chrome pinta el fondo de celeste/blanco) */
+:root[data-theme="dark"] .MuiInputBase-input:-webkit-autofill:not(.sp-forzar-claro .MuiInputBase-input) {
+  -webkit-box-shadow: 0 0 0 100px var(--sp-superficie-2) inset !important;
+  -webkit-text-fill-color: var(--sp-texto) !important;
+}
+
 /* Respeta a quien prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; }

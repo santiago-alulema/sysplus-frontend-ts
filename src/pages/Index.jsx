@@ -27,6 +27,7 @@ const IndexContenido = () => {
             <>
                 <CssBaseline />
                 <Box
+                    className="sp-forzar-claro"
                     sx={{
                         minHeight: '100vh',
                         display: 'flex',
@@ -46,7 +47,7 @@ const IndexContenido = () => {
     return (
         <>
             <CssBaseline />
-            <Box sx={{ minHeight: '100vh', display: 'flex', backgroundColor: '#fff' }}>
+            <Box className="sp-forzar-claro" sx={{ minHeight: '100vh', display: 'flex', backgroundColor: '#fff' }}>
                 {/* ===== Panel de marca (solo escritorio) ===== */}
                 <Box
                     sx={{
