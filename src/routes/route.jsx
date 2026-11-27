@@ -127,6 +127,7 @@ import SimuladorCuotaPage from "@/pages/FabricaCredito/SimuladorCuotaPage";
 import ConfiguracionMesasPage from "@/pages/FabricaCredito/ConfiguracionMesasPage";
 import DispositivoMarcacionPage from "@/pages/TalentoHumano/DispositivoMarcacion/DispositivoMarcacionPage";
 import MantenimientoGestores from "@/pages/modulo-matriculacion/pages/MantenimientoGestores";
+import LiquidacionesPage from "@/pages/TalentoHumano/Liquidaciones/LiquidacionesPage";
 
 export const routes = [
 
@@ -134,6 +135,7 @@ export const routes = [
 
   // ====== Talento Humano ======
   { path: "/th-dispositivo-marcacion", element: <DispositivoMarcacionPage /> },
+  { path: "/th-liquidaciones", element: <LiquidacionesPage /> },
 
   // ====== Compras ======
   { path: "/compras-nueva-orden", element: <NuevaOrdenCompraPage /> },
