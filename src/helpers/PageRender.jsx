@@ -79,6 +79,7 @@ export  const pages = {
     'ReporteAnticipo':<ReporteAnticipo/>,
     'revisar-imagenes':<ReporteAnticipo/>,
     'revisar-imagenes':<ReporteAnticipo/>,
+    
 
 
 

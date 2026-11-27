@@ -6,7 +6,9 @@ import { obtenerFormasPago } from './services/fabricaCredito.service';
 export const useFormasPago = () => {
   const [formas, setFormas] = useState<FormaPagoErp[]>([]);
   useEffect(() => {
-    obtenerFormasPago().then(setFormas).catch(() => undefined);
+    obtenerFormasPago().then(setFormas).catch(() => {
+    // Manejo del error
+  });
   }, []);
   return formas;
 };

@@ -54,13 +54,17 @@ const DatosCompraPanel = ({ expediente, editable, onGuardado }: Props) => {
   }, [expediente]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    obtenerAgencias().then(setAgencias).catch(() => undefined);
+    obtenerAgencias().then(setAgencias).catch(() => {
+    // Manejo del error
+  });
   }, []);
 
   // Solo los vendedores de la agencia (ad_user de Openbravo con esa organización por defecto).
   useEffect(() => {
     setVendedores([]);
-    if (adOrgId) obtenerVendedores(adOrgId).then(setVendedores).catch(() => undefined);
+    if (adOrgId) obtenerVendedores(adOrgId).then(setVendedores).catch(() => {
+    // Manejo del error
+  });
   }, [adOrgId]);
 
   const asignarme = async () => {

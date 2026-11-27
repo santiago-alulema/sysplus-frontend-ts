@@ -126,6 +126,7 @@ import ConfirmacionDatosPage from "@/pages/FabricaCredito/ConfirmacionDatosPage"
 import SimuladorCuotaPage from "@/pages/FabricaCredito/SimuladorCuotaPage";
 import ConfiguracionMesasPage from "@/pages/FabricaCredito/ConfiguracionMesasPage";
 import DispositivoMarcacionPage from "@/pages/TalentoHumano/DispositivoMarcacion/DispositivoMarcacionPage";
+import MantenimientoGestores from "@/pages/modulo-matriculacion/pages/MantenimientoGestores";
 
 export const routes = [
 
@@ -175,6 +176,8 @@ export const routes = [
   { path: "/mesa-trabajo-gestores", element: <MesaTrabajoGestoresPage /> },
   { path: "/mesa-trabajo-agencia", element: <MesaTrabajoAgenciasPage /> },
   { path: "/mf-reporte-control-proceso", element: <ControlProcesosMatriculacionPage /> },
+  { path: "/mantenimiento-gestores-matriculacion", element: <MantenimientoGestores /> },
+
 // -----------
 
 // EXTRACTOS BANCARIOS

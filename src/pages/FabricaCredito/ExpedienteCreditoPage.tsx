@@ -65,7 +65,9 @@ const ExpedienteCreditoPage = () => {
   useEffect(() => {
     setAmortizacion(null);
     if (tab === 'amortizacion' && expediente?.datosCompra.valorCuota != null) {
-      obtenerAmortizacion(expediente.id).then(setAmortizacion).catch(() => undefined);
+      obtenerAmortizacion(expediente.id).then(setAmortizacion).catch(() => {
+    // Manejo del error
+  });
     }
   }, [tab, expediente]);
 

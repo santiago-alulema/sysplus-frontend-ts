@@ -80,7 +80,9 @@ const FabricaCreditoPage = () => {
 
   // Agencia del usuario en Openbravo (para que ventas vea solo las solicitudes de su agencia).
   useEffect(() => {
-    obtenerMiUsuarioErp().then((u) => setMiAgencia(u.adOrgId ? { adOrgId: u.adOrgId } : null)).catch(() => undefined);
+    obtenerMiUsuarioErp().then((u) => setMiAgencia(u.adOrgId ? { adOrgId: u.adOrgId } : null)).catch(() => {
+    // Manejo del error
+  });
   }, []);
 
   const limpiar = () => {

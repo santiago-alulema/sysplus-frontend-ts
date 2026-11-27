@@ -35,6 +35,11 @@ declare module 'react' {
 
       //matriculacion
 
+      "mf-mantenimiento-gestores": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+
       "mf-control-matriculacion": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement>,
         HTMLElement
@@ -95,6 +100,13 @@ declare module 'react' {
         HTMLElement
       >;
       "mf-migracion-extractos-bancarios": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+
+      //CREDITO
+
+      "mf-solicitud-credito-mc": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement>,
         HTMLElement
       >;

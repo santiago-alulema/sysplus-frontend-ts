@@ -45,7 +45,9 @@ const PerfilEconomicoPanel = ({ expediente, editable }: Props) => {
 
   useEffect(() => {
     setPerfil(null);
-    obtenerPerfil(expediente.id, persona).then(setPerfil).catch(() => undefined);
+    obtenerPerfil(expediente.id, persona).then(setPerfil).catch(() => {
+    // Manejo del error
+  });
   }, [expediente.id, expediente.datosCompra.valorCuota, persona]);
 
   if (!perfil) return null;

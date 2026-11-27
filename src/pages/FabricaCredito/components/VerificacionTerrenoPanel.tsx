@@ -39,7 +39,9 @@ const VerificacionTerrenoPanel = ({ expediente, editable, onCambio }: Props) => 
 
   useEffect(() => {
     setV(null);
-    obtenerVerificacion(expediente.id, persona).then(setV).catch(() => undefined);
+    obtenerVerificacion(expediente.id, persona).then(setV).catch(() => {
+    // Manejo del error
+  });
   }, [expediente.id, persona]);
 
   if (!v) {

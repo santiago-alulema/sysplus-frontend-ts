@@ -53,8 +53,8 @@ export default function AppRoutes() {
   if (!userLogin) {
     return (
       <Routes>
+        <Route path="/solicitud-credito" element={<mf-solicitud-credito-mc/>} />
         <Route path="/login" element={<Index />} />
-
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );
@@ -94,7 +94,7 @@ export default function AppRoutes() {
 
         <Route index element={<Navigate to={firstPath} replace />} />
       </Route>
-
+      <Route path="/solicitud-credito" element={<mf-solicitud-credito-mc/>} />
       <Route path="/" element={<Navigate to={firstPath} replace />} />
       <Route path="*" element={<Navigate to={firstPath} replace />} />
     </Routes>

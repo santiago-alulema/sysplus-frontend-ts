@@ -38,7 +38,9 @@ const DocumentosPanel = ({ expedienteId, editable, codeudorId, onCambio }: Props
         setDocs(lista);
         setModificados(new Set());
       })
-      .catch(() => undefined);
+      .catch(() => {
+    // Manejo del error
+  });
   }, [expedienteId]);
 
   useEffect(() => {
@@ -137,7 +139,9 @@ const DocumentosPanel = ({ expedienteId, editable, codeudorId, onCambio }: Props
                           <Chip key={a.id} size="small" variant="outlined"
                             icon={a.contentType === 'application/pdf' ? <PictureAsPdfIcon /> : <ImageIcon />}
                             label={a.nombreOriginal.length > 18 ? `${a.nombreOriginal.slice(0, 16)}…` : a.nombreOriginal}
-                            onClick={() => verArchivoDocumento(expedienteId, a.id).catch(() => undefined)}
+                            onClick={() => verArchivoDocumento(expedienteId, a.id).catch(() => {
+    // Manejo del error
+  })}
                             onDelete={editable ? () => eliminar(a.id, a.nombreOriginal) : undefined} />
                         ))}
                         {editable && (

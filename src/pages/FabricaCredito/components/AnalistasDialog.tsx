@@ -32,7 +32,9 @@ const AnalistasDialog = ({ abierto, onCerrar, onElegir, accionExtra }: Props) =>
   const [analistas, setAnalistas] = useState<AnalistaErp[]>([]);
 
   useEffect(() => {
-    if (abierto) obtenerAnalistas().then(setAnalistas).catch(() => undefined);
+    if (abierto) obtenerAnalistas().then(setAnalistas).catch(() => {
+    // Manejo del error
+  });
   }, [abierto]);
 
   return (

@@ -55,7 +55,9 @@ const ConfiguracionMesasPage = () => {
         setEtapas(r.etapas);
         setEsAdministrador(r.esAdministrador);
       })
-      .catch(() => undefined);
+      .catch(() => {
+    // Manejo del error
+  });
 
   useEffect(() => {
     cargar();

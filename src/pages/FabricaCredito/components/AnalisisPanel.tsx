@@ -52,7 +52,9 @@ const AnalisisPanel = ({ expediente, editable, onGuardado }: Props) => {
 
   useEffect(() => {
     const personas: Persona[] = expediente.codeudor ? ['DEUDOR', 'CODEUDOR'] : ['DEUDOR'];
-    obtenerConfirmacion(expediente.id).then(setConfirmacion).catch(() => undefined);
+    obtenerConfirmacion(expediente.id).then(setConfirmacion).catch(() => {
+    // Manejo del error
+  });
     Promise.all(
       personas.map(async (p) => {
         const [perfil, verificacion] = await Promise.all([obtenerPerfil(expediente.id, p), obtenerVerificacion(expediente.id, p)]);
@@ -60,7 +62,9 @@ const AnalisisPanel = ({ expediente, editable, onGuardado }: Props) => {
       })
     )
       .then((lista) => setDatos(Object.fromEntries(lista)))
-      .catch(() => undefined);
+      .catch(() => {
+    // Manejo del error
+  });
   }, [expediente.id, expediente.codeudor, expediente.datosCompra.valorCuota]);
 
   const guardar = async () => {

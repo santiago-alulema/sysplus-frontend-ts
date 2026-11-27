@@ -35,7 +35,9 @@ const RequerimientosPanel = ({ expedienteId, editable, cerrado, onCambio }: Prop
   const [atendiendo, setAtendiendo] = useState<{ req: RequerimientoFcr; estado: string; respuesta: string } | null>(null);
 
   const cargar = useCallback(() => {
-    obtenerRequerimientos(expedienteId).then(setLista).catch(() => undefined);
+    obtenerRequerimientos(expedienteId).then(setLista).catch(() => {
+    // Manejo del error
+  });
   }, [expedienteId]);
 
   useEffect(() => {

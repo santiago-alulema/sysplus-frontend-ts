@@ -42,7 +42,9 @@ const BuroPanel = ({ expediente, onCambio }: Props) => {
   const [consultando, setConsultando] = useState(false);
 
   const cargar = useCallback(() => {
-    obtenerConsultasBuro(expediente.id).then(setConsultas).catch(() => undefined);
+    obtenerConsultasBuro(expediente.id).then(setConsultas).catch(() => {
+    // Manejo del error
+  });
   }, [expediente.id]);
 
   useEffect(() => {
@@ -117,7 +119,7 @@ const BuroPanel = ({ expediente, onCambio }: Props) => {
               </Box>
               <Stack direction="row" spacing={1} alignItems="center">
                 <Chip label={c.decision ?? 'Sin decisión'} color={colorDecision(c.decision ?? c.segmentacionCliente)} sx={{ fontWeight: 700, fontSize: 16 }} />
-                <Button startIcon={<PictureAsPdfIcon />} onClick={() => abrirReporteBuro(expediente.id, c.id).catch(() => undefined)}>
+                <Button startIcon={<PictureAsPdfIcon />} onClick={() => abrirReporteBuro(expediente.id, c.id)}>
                   Reporte PDF
                 </Button>
               </Stack>
