@@ -294,7 +294,11 @@ const LiquidacionesPage = () => {
   const [dlgConceptos, setDlgConceptos] = useState(false);
 
   useEffect(() => {
-    listarConceptos().then(setCatalogo).catch(() => undefined);
+    listarConceptos().then(setCatalogo)
+    .catch(() => {
+
+    }
+  );
   }, []);
 
   useEffect(() => {
@@ -776,7 +780,7 @@ const LiquidacionesPage = () => {
                     </Box>
                   </Stack>
                   <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
-                    <Button fullWidth variant="outlined" startIcon={<DownloadIcon />} onClick={() => descargarExcel(entrada).catch(() => undefined)}>
+                    <Button fullWidth variant="outlined" startIcon={<DownloadIcon />} onClick={() => descargarExcel(entrada).catch(() => {})}>
                       Reporte Excel
                     </Button>
                     <Button fullWidth variant="contained" startIcon={<SaveIcon />} onClick={() => setDlgGuardar(true)}>
@@ -837,7 +841,7 @@ const LiquidacionesPage = () => {
                   <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
                     <Button size="small" onClick={() => abrirGuardada(h.id)}>Abrir</Button>
                     <Tooltip title="Reporte Excel">
-                      <IconButton size="small" onClick={() => descargarExcelGuardada(h.id).catch(() => undefined)}>
+                      <IconButton size="small" onClick={() => descargarExcelGuardada(h.id).catch(() => {})}>
                         <DownloadIcon fontSize="small" />
                       </IconButton>
                     </Tooltip>
