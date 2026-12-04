@@ -126,6 +126,11 @@ import SimuladorCuotaPage from "@/pages/FabricaCredito/SimuladorCuotaPage";
 import DispositivoMarcacionPage from "@/pages/TalentoHumano/DispositivoMarcacion/DispositivoMarcacionPage";
 import MantenimientoGestores from "@/pages/modulo-matriculacion/pages/MantenimientoGestores";
 import LiquidacionesPage from "@/pages/TalentoHumano/Liquidaciones/LiquidacionesPage";
+import SeguimientoSolicitudesRealizadas from "@/pages/modulo-logistica/pages/SeguimientoSolicitudesRealizadas";
+import CrearSolicitudTransferencia from "@/pages/modulo-logistica/pages/CrearSolicitudTransferencia";
+import AdministradorSolicitudes from "@/pages/modulo-logistica/pages/AdministradorSolicitudes";
+import SolicitudesTransferencia from "@/pages/modulo-logistica/pages/SolicitudesTransferencia";
+import MantenimientoTablasSolicitudes from "@/pages/modulo-logistica/pages/MantenimientoTablasSolicitudes";
 
 export const routes = [
 
@@ -182,6 +187,16 @@ export const routes = [
   { path: "/reporte-extractos-bancarios", element: <ReporteExtractoBancariosPage /> },
   { path: "/migracion-extractos-bancarios", element: <MigracionExtractosPage /> },
   { path: "/control-extractos-bancarios", element: <SubirExtractosBancariosPage /> },
+// -----------
+
+
+// MODULO LOGISTICA
+  { path: "/crear-solicitud-transferencia", element: <CrearSolicitudTransferencia /> },
+  { path: "/seguimiento-solicitudes-transferencias", element: <SeguimientoSolicitudesRealizadas /> },
+  { path: "/administracion-solicitudes-transferencia", element: <AdministradorSolicitudes /> },
+  { path: "/aprobacion-transferecncias-agencia-solicitante", element: <SolicitudesTransferencia /> },
+  { path: "/mantenimiento-tabla-transferencias", element: <MantenimientoTablasSolicitudes /> },
+
 // -----------
 
 

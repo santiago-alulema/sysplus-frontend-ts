@@ -983,4 +983,4 @@ const CustomDataGridTs = <T extends object,>({
   );
 };
 
-export default CustomDataGridTs;
+export default CustomDataGridTs;
