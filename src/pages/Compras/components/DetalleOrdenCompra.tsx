@@ -45,6 +45,7 @@ import {
 import EstadoOrdenChip from './EstadoOrdenChip';
 import SelectorPdf from './SelectorPdf';
 import VisorPdf from './VisorPdf';
+import ResumenPresupuesto from './ResumenPresupuesto';
 
 interface Props {
   ordenId: string;
@@ -186,6 +187,7 @@ const DetalleOrdenCompra = ({ ordenId, onCambio }: Props) => {
     onCambio?.();
   };
 
+  const sinPresupuesto = !!orden.presupuesto && !orden.presupuesto.alcanza;
   const puedeActuar = orden.puedeResolver || orden.puedeAnular || orden.puedeMarcarSolicitada || orden.puedeRegistrarFactura;
   const etiquetaComentario = orden.puedeResolver
     ? 'Comentario (obligatorio para rechazar)'
@@ -237,6 +239,15 @@ const DetalleOrdenCompra = ({ ordenId, onCambio }: Props) => {
           />
         )}
 
+        {orden.periodoPresupuesto && (
+          <Campo etiqueta="Presupuesto" valor={`Cargado al presupuesto de ${orden.periodoPresupuesto}`} />
+        )}
+        {orden.presupuesto && (
+          <Box sx={{ mb: 2 }}>
+            <ResumenPresupuesto estado={orden.presupuesto} modo="aprobacion" compacto />
+          </Box>
+        )}
+
         {orden.comentarioResolucion && (
           <Alert severity={orden.estado === 'RECHAZADA' ? 'error' : 'success'} sx={{ mb: 2 }}>
             {orden.comentarioResolucion}
@@ -264,7 +275,8 @@ const DetalleOrdenCompra = ({ ordenId, onCambio }: Props) => {
                     variant="contained"
                     color="success"
                     startIcon={<CheckCircleIcon />}
-                    disabled={procesando}
+                    disabled={procesando || sinPresupuesto}
+                    title={sinPresupuesto ? 'La orden supera el saldo del presupuesto' : undefined}
                     onClick={() => ejecutar('aprobar', '¿Aprobar la orden de compra?')}
                   >
                     Aprobar

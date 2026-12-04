@@ -1,21 +1,5 @@
 import type { ReactNode } from 'react';
 import { Box, Chip, Paper, Typography } from '@mui/material';
-import { COLOR_RESULTADO, etiqueta } from '../configs/formatos';
-
-type ColorChip = 'default' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
-
-export const EtapaChip = ({ nombre, color }: { nombre: string; color?: string | null }) => (
-  <Chip size="small" label={nombre} color={(color as ColorChip) ?? 'default'} />
-);
-
-export const ResultadoChip = ({ valor, texto }: { valor: string; texto?: string }) => (
-  <Chip
-    size="small"
-    variant={valor === 'PENDIENTE' ? 'outlined' : 'filled'}
-    label={texto ?? etiqueta(valor)}
-    color={COLOR_RESULTADO[valor] ?? 'default'}
-  />
-);
 
 export const Campo = ({ etiqueta: titulo, valor }: { etiqueta: string; valor?: ReactNode }) => (
   <Box mb={1.25}>
@@ -39,3 +23,19 @@ export const Seccion = ({ titulo, children, accion }: { titulo: string; children
     {children}
   </Paper>
 );
+
+const SITUACION: Record<string, { texto: string; color: 'warning' | 'info' | 'success' }> = {
+  PENDIENTE: { texto: 'Por atender', color: 'warning' },
+  VINCULADA: { texto: 'Con operación', color: 'info' },
+  CARGADA: { texto: 'Cargada a Openbravo', color: 'success' }
+};
+
+export const SituacionChip = ({ valor, soloPunto }: { valor: string; soloPunto?: boolean }) => {
+  const s = SITUACION[valor];
+  if (!s) return null;
+  return soloPunto ? (
+    <Box component="span" sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: `${s.color}.main`, display: 'inline-block' }} />
+  ) : (
+    <Chip size="small" label={s.texto} color={s.color} />
+  );
+};

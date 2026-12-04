@@ -1,84 +1,42 @@
-// Modelos de la Fábrica de Crédito (api/fabrica-credito)
+// Modelos de solicitudes de crédito (api/fabrica-credito). El proceso de crédito vive en Openbravo.
 
 export type Persona = 'DEUDOR' | 'CODEUDOR';
-export type Pantalla = 'GENERAL' | 'CONFIRMACION_DATOS' | 'VERIFICACION_TERRENO' | 'ANALISIS';
+export type Situacion = 'PENDIENTE' | 'VINCULADA' | 'CARGADA';
 
-export interface EtapaFcr {
-  id: number;
-  codigo: string;
-  nombre: string;
-  descripcion?: string | null;
-  orden: number;
-  pantalla: Pantalla;
-  esInicial: boolean;
-  esFinal: boolean;
-  resultado?: string | null;
-  permiteResolver: boolean;
-  validaAlAvanzar: boolean;
-  grupoPermiso?: string | null;
-  color: string;
-  estaActivo: boolean;
-  esMesaVentas: boolean;
-  asignaAnalista: boolean;
-}
-
-export type GuardarEtapaFcr = Omit<EtapaFcr, 'id' | 'esInicial' | 'esFinal' | 'resultado'>;
-
-export interface ResumenEtapa {
-  etapaId: number;
-  codigo: string;
-  nombre: string;
-  color: string;
-  orden: number;
-  esFinal: boolean;
-  total: number;
-}
-
-export interface BandejaItem {
-  solicitudId: string;
-  numeroSolicitud: string;
-  fechaSolicitud: string;
-  cedula: string;
-  cliente: string;
-  celular: string;
-  provincia: string;
-  canton: string;
-  origenIngreso: string;
-  salarioMensual: number;
-  expedienteId?: string | null;
-  numeroExpediente?: string | null;
-  etapaCodigo: string;
-  etapaNombre: string;
-  etapaColor: string;
-  pantalla: Pantalla;
-  fechaIngresoEtapa?: string | null;
-  diasEnEtapa: number;
-  agencia?: string | null;
-  vendedor?: string | null;
-  producto?: string | null;
-  plazo?: number | null;
-  valorCuota?: number | null;
-  codeudor?: string | null;
-  analista?: string | null;
-}
-
-export interface SolicitudBusqueda {
-  solicitudId: string;
-  numeroSolicitud: string;
-  cedula: string;
-  cliente: string;
-  fechaSolicitud: string;
-  estado: string;
-}
-
-export interface SolicitudFcr {
+export interface SolicitudItem {
   id: string;
   numeroSolicitud: string;
-  estado: string;
   fechaSolicitud: string;
-  aceptaTerminos: boolean;
-  fechaAceptaTerminos: string;
-  clienteId: string;
+  cedula: string;
+  cliente: string;
+  celular?: string | null;
+  adOrgId?: string | null;
+  agencia?: string | null;
+  producto?: string | null;
+  condicionPago?: string | null;
+  situacion: Situacion;
+  sscfCreditOperationId?: string | null;
+  numeroOperacion?: string | null;
+  mesaOpenbravo?: string | null;
+  estadoOperacion?: string | null;
+  fechaCargaOpenbravo?: string | null;
+}
+
+export interface CargaOpenbravo {
+  id: string;
+  persona: Persona;
+  exitoso: boolean;
+  campos: number;
+  mensaje?: string | null;
+  usuario: string;
+  fecha: string;
+}
+
+export interface Solicitud {
+  id: string;
+  numeroSolicitud: string;
+  fechaSolicitud: string;
+  situacion: Situacion;
   cedula: string;
   nombresApellidos: string;
   fechaNacimiento?: string | null;
@@ -88,8 +46,8 @@ export interface SolicitudFcr {
   cargasFamiliares: number;
   nivelEstudio: string;
   direccion: string;
-  ubicacionUrl?: string | null;
   referenciaUbicacion?: string | null;
+  ubicacionUrl?: string | null;
   provincia: string;
   canton: string;
   celular: string;
@@ -103,266 +61,106 @@ export interface SolicitudFcr {
   direccionTrabajo?: string | null;
   tiempoLaborando?: string | null;
   salarioMensual: number;
-  /** Producto elegido en la solicitud web (m_product de Openbravo). */
   mProductId?: string | null;
-}
-
-export interface DatosCompra {
-  agencia?: string | null;
-  vendedor?: string | null;
-  productoCodigo?: string | null;
-  productoDescripcion?: string | null;
-  cantidad: number;
-  precioNormal?: number | null;
-  precioDescuento?: number | null;
-  entradaMinima?: number | null;
-  entradaReal?: number | null;
-  factor?: number | null;
-  tasa?: number | null;
-  plazo?: number | null;
-  totalCredito?: number | null;
-  saldoFinanciar?: number | null;
-  valorCuota?: number | null;
-  valorFinal?: number | null;
-  // Openbravo
-  mProductId?: string | null;
-  cPaymenttermId?: string | null;
+  producto?: string | null;
+  condicionPago?: string | null;
   formaPago?: string | null;
-  condicionPago?: CondicionPago | null;
-  precioSinIva?: number | null;
-  impuesto?: number | null;
   adOrgId?: string | null;
-  vendedorAdUserId?: string | null;
+  agencia?: string | null;
+  sscfCreditOperationId?: string | null;
+  codeudorSolicitudId?: string | null;
+  codeudorNombre?: string | null;
+  fechaVinculacion?: string | null;
+  usuarioVincula?: string | null;
+  fechaCargaOpenbravo?: string | null;
+  usuarioCargaOpenbravo?: string | null;
+  puedeGestionar: boolean;
+  cargas: CargaOpenbravo[];
 }
 
-export interface AccionesExpediente {
-  puedeTrabajar: boolean;
-  /** Datos de compra, agencia/vendedor, codeudor y perfil: solo en la mesa de ventas. */
-  puedeEditarVentas: boolean;
-  /** Confirmación, referencias, verificación, buró, requerimientos y calificación: fuera de la mesa de ventas. */
-  puedeEditarCredito: boolean;
-  puedeAvanzar: boolean;
-  siguienteEtapa?: string | null;
-  puedeResolver: boolean;
-  puedeDevolver: boolean;
-  etapasDevolucion: EtapaFcr[];
-  puedeAnular: boolean;
-  puedeReasignar: boolean;
-  pendientes: string[];
-}
-
-export interface HistorialFcr {
-  id: number;
-  accion: string;
-  etapaAnterior?: string | null;
-  etapaNueva: string;
-  usuario: string;
-  comentario?: string | null;
+export interface OperacionCandidata {
+  sscfCreditOperationId: string;
+  numeroOperacion: string;
   fecha: string;
+  agencia: string;
+  cliente: string;
+  cedula?: string | null;
+  valorFinanciado?: number | null;
+  plazo?: number | null;
+  mesa?: string | null;
+  creadaPor?: string | null;
+  tieneCodeudor: boolean;
+  vinculadaA?: string | null;
 }
 
-export interface CalificacionFcr {
-  id: string;
-  nivel: number;
-  resultado: 'APROBADO' | 'RECHAZADO' | 'PENDIENTE';
-  observacion?: string | null;
-  usuario: string;
-  nombreUsuario?: string | null;
-  fecha: string;
-}
+export type AccionCarga = 'CARGAR' | 'YA_TIENE_VALOR' | 'SIN_EQUIVALENCIA' | 'SIN_DATO' | 'NO_EXISTE';
 
-export interface ExpedienteFcr {
-  id: string;
-  numero: string;
-  etapa: EtapaFcr;
-  fechaIngresoEtapa: string;
-  datosCompra: DatosCompra;
-  infoBuro?: string | null;
-  infoFuncionJudicial?: string | null;
-  observaciones?: string | null;
-  analistaUsuario?: string | null;
-  analistaNombre?: string | null;
-  resultado?: string | null;
-  fechaResolucion?: string | null;
-  fechaCreacion: string;
-  usuarioCrea: string;
-  deudor: SolicitudFcr;
-  codeudor?: SolicitudFcr | null;
-  acciones: AccionesExpediente;
-  historial: HistorialFcr[];
-  calificaciones: CalificacionFcr[];
-}
-
-export interface PerfilEconomico {
-  persona: Persona;
-  sueldos: number;
-  honorarios: number;
-  otrosIngresosFijos: number;
-  otrosIngresosVariables: number;
-  ingresosConyuge: number;
-  alimentacion: number;
-  educacion: number;
-  arriendo: number;
-  serviciosBasicos: number;
-  tarjetasCredito: number;
-  cuotaVehiculo: number;
-  otrosEgresos: number;
-  detalleOtrosIngresosFijos?: string | null;
-  detalleOtrosIngresosVariables?: string | null;
-  detalleOtrosEgresos?: string | null;
-  totalActivos: number;
-  totalPasivos: number;
-  observacion?: string | null;
-  totalIngresos: number;
-  totalEgresos: number;
-  ingresoNeto: number;
-  capacidadPago?: number | null;
-  registrado: boolean;
-}
-
-export type ResultadoDato = 'PENDIENTE' | 'CONFIRMADO' | 'CORREGIDO' | 'NO_CONFIRMADO';
-
-export interface ConfirmacionDato {
-  id: string;
+export interface CampoCarga {
   persona: Persona;
   campo: string;
-  etiqueta: string;
-  orden: number;
-  valorDeclarado?: string | null;
-  resultado: ResultadoDato;
-  valorCorregido?: string | null;
-  comentario?: string | null;
-  usuarioConfirma?: string | null;
-  fechaConfirma?: string | null;
+  propiedad: string;
+  valorSolicitud?: string | null;
+  valorOpenbravo?: string | null;
+  accion: AccionCarga;
+  detalle?: string | null;
 }
 
-export type TipoReferencia = 'PERSONAL' | 'COMERCIAL' | 'BANCARIA' | 'LABORAL';
-export type ResultadoReferencia = 'PENDIENTE' | 'CONFIRMADO' | 'NO_CONFIRMADO' | 'NO_CONTESTA' | 'NUMERO_ERRADO';
-
-export interface GuardarReferencia {
-  persona: Persona;
-  tipo: TipoReferencia;
-  nombre: string;
-  relacion?: string | null;
-  lugarTrabajo?: string | null;
-  antiguedadRelacion?: string | null;
-  ciudad?: string | null;
-  telefono?: string | null;
-  telefonoDomicilio?: string | null;
-  celular?: string | null;
-  articulo?: string | null;
-  monto?: number | null;
-  numeroCuenta?: string | null;
-  tipoCuenta?: string | null;
+export interface VistaPreviaCarga {
+  sscfCreditOperationId: string;
+  numeroOperacion: string;
+  campos: CampoCarga[];
+  porCargar: number;
+  avisos: string[];
 }
 
-export interface ConfirmarReferencia {
-  resultado: ResultadoReferencia;
-  datoCorregido?: string | null;
-  comentario?: string | null;
-  montoCredito?: number | null;
-  saldoPendiente?: number | null;
-  comportamientoPago?: string | null;
-  plazoCredito?: string | null;
-  fechaApertura?: string | null;
-  saldoPromedio?: string | null;
-  numeroProtestos?: number | null;
+export interface ResultadoCarga {
+  camposCargados: number;
+  mensajes: string[];
+  vistaPrevia: VistaPreviaCarga;
 }
 
-export interface ReferenciaFcr extends GuardarReferencia, ConfirmarReferencia {
-  id: string;
-  intentosContacto: number;
-  usuarioConfirma?: string | null;
-  fechaConfirma?: string | null;
-}
-
-export interface ConfirmacionFcr {
-  expedienteId: string;
-  numeroExpediente: string;
-  puedeEditar: boolean;
-  deudor: SolicitudFcr;
-  codeudor?: SolicitudFcr | null;
-  datos: ConfirmacionDato[];
-  referencias: ReferenciaFcr[];
-}
-
-export interface VerificacionFcr {
-  persona: Persona;
-  verificadorUsuario?: string | null;
-  verificadorNombre?: string | null;
-  fechaAsignacion?: string | null;
-  fechaVerificacion?: string | null;
-  ubicabilidad?: string | null;
-  ubicabilidadComentario?: string | null;
-  zona?: string | null;
-  zonaComentario?: string | null;
-  tipoVivienda?: string | null;
-  tipoViviendaComentario?: string | null;
-  tipoConstruccion?: string | null;
-  tipoConstruccionComentario?: string | null;
-  accesibilidad?: string | null;
-  accesibilidadComentario?: string | null;
-  seguridadZona?: string | null;
-  seguridadZonaComentario?: string | null;
-  referenciaUbicacion?: string | null;
-  ubicacionUrl?: string | null;
-  contactoViviendaNombre?: string | null;
-  contactoViviendaRelacion?: string | null;
-  viveEnCasa?: string | null;
-  viveEnCasaComentario?: string | null;
-  tenenciaVivienda?: string | null;
-  tenenciaViviendaComentario?: string | null;
-  contactoBarrioNombre?: string | null;
-  contactoBarrioReferencia?: string | null;
-  contactoBarrioComentario?: string | null;
-  conoceCliente?: string | null;
-  tiempoConoce?: string | null;
-  responsabilidadPagos?: string | null;
-  problemasConocidos?: string | null;
-  resultado: 'PENDIENTE' | 'FAVORABLE' | 'DESFAVORABLE';
-  observaciones?: string | null;
-  registrado: boolean;
-  direccionDeclarada?: string | null;
-  cantonDeclarado?: string | null;
-  provinciaDeclarada?: string | null;
-  referenciaDeclarada?: string | null;
-  ubicacionDeclarada?: string | null;
-  celularDeclarado?: string | null;
-  tipoViviendaDeclarada?: string | null;
-}
-
-export interface RequerimientoFcr {
-  id: string;
-  departamento: 'RIESGOS' | 'CREDITO';
-  descripcion: string;
-  estado: 'PENDIENTE' | 'ATENDIDO' | 'ANULADO';
-  respuesta?: string | null;
-  usuarioCrea: string;
-  fechaCreacion: string;
-  usuarioAtiende?: string | null;
-  fechaAtiende?: string | null;
-}
-
-export interface DocumentoFcr {
-  requisitoId: number;
+export interface EtapaOperacion {
   codigo: string;
   nombre: string;
-  persona: Persona;
-  obligatorio: boolean;
-  entregado: boolean;
-  observacion?: string | null;
-  usuarioModifica?: string | null;
-  fechaModificacion?: string | null;
-  archivos: ArchivoDocumento[];
+  /** G verde, Y amarillo, O naranja, R rojo, W blanco (sin iniciar). */
+  semaforo?: string | null;
+  usuario?: string | null;
+  completada?: string | null;
+  esActual: boolean;
 }
 
-export interface ArchivoDocumento {
-  id: string;
-  nombreOriginal: string;
-  contentType: string;
-  tamanioBytes: number;
-  usuario: string;
+export interface BitacoraOperacion {
   fecha: string;
+  desde?: string | null;
+  hacia?: string | null;
+  evento?: string | null;
+  observacion?: string | null;
+  usuario?: string | null;
+}
+
+export interface EstadoOperacion {
+  sscfCreditOperationId: string;
+  numeroOperacion: string;
+  agencia: string;
+  cliente: string;
+  estadoDocumento?: string | null;
+  mesaActual?: string | null;
+  perfil?: string | null;
+  score?: string | null;
+  valorCompra?: number | null;
+  entrada?: number | null;
+  valorFinanciado?: number | null;
+  cuota?: number | null;
+  plazo?: number | null;
+  formaPago?: string | null;
+  facturada: boolean;
+  etapas: EtapaOperacion[];
+  bitacora: BitacoraOperacion[];
+}
+
+export interface MiUsuarioErp {
+  usuario?: VendedorErp | null;
+  esAdministrador: boolean;
 }
 
 // ---------- Simulador ----------
@@ -445,21 +243,6 @@ export interface FormaPagoErp {
   meses?: number | null;
 }
 
-export interface AnalistaErp {
-  adUserId: string;
-  usuario: string;
-  nombre?: string | null;
-  vigenteDesde: string;
-  entrada: string;
-  salida: string;
-  inicioAlmuerzo?: string | null;
-  finAlmuerzo?: string | null;
-  dias: boolean[];
-  disponible: boolean;
-  estado: string;
-  expedientesAbiertos: number;
-}
-
 export interface CotizarRequest {
   mProductId: string;
   cPaymenttermId?: string | null;
@@ -505,49 +288,3 @@ export interface VendedorErp {
   adOrgId?: string | null;
 }
 
-// ---------- Buró (Equifax) ----------
-export interface ConsultaBuro {
-  id: string;
-  solicitudId: string;
-  persona: Persona;
-  cedula: string;
-  proveedor: string;
-  idConsulta: string;
-  fechaConsulta: string;
-  reutilizada: boolean;
-  ingresos?: number | null;
-  gastoHogar?: number | null;
-  monto?: number | null;
-  plazo?: number | null;
-  entrada?: number | null;
-  decision?: string | null;
-  segmentacionCliente?: string | null;
-  modeloUtilizado?: string | null;
-  capacidadPago?: number | null;
-  gastoFinanciero?: number | null;
-  cuotaSugerida?: number | null;
-  gastoHogarConsiderado?: number | null;
-  incomePredictor?: number | null;
-  montoAprobado?: number | null;
-  nivelIngresos?: string | null;
-  mensajeSugerencias?: string | null;
-  mensajeIngresos?: string | null;
-  score?: number | null;
-  tasaMalos?: number | null;
-  scoreInclusion?: number | null;
-  scoreSobreendeudamiento?: number | null;
-  segmentoSobreendeudamiento?: string | null;
-  probabilidadSobreendeudamiento?: number | null;
-  deudaTotal?: number | null;
-  deudaVencida?: number | null;
-  demandaJudicial?: number | null;
-  carteraCastigada?: number | null;
-  operacionesVigentes?: number | null;
-  operacionesVencidas?: number | null;
-  maximoDiasVencido?: number | null;
-  endeudamientoPromedio?: number | null;
-  antiguedadCrediticia?: string | null;
-  cuotaFabrica?: number | null;
-  usuario: string;
-  fecha: string;
-}

@@ -120,11 +120,9 @@ import BandejaAprobacionComprasPage from "@/pages/Compras/BandejaAprobacionCompr
 import ContratosComprasPage from "@/pages/Compras/ContratosComprasPage";
 import ContabilidadComprasPage from "@/pages/Compras/ContabilidadComprasPage";
 import ConfiguracionComprasPage from "@/pages/Compras/ConfiguracionComprasPage";
-import FabricaCreditoPage from "@/pages/FabricaCredito/FabricaCreditoPage";
-import ExpedienteCreditoPage from "@/pages/FabricaCredito/ExpedienteCreditoPage";
-import ConfirmacionDatosPage from "@/pages/FabricaCredito/ConfirmacionDatosPage";
+import SolicitudesCreditoPage from "@/pages/FabricaCredito/SolicitudesCreditoPage";
+import SolicitudCreditoPage from "@/pages/FabricaCredito/SolicitudCreditoPage";
 import SimuladorCuotaPage from "@/pages/FabricaCredito/SimuladorCuotaPage";
-import ConfiguracionMesasPage from "@/pages/FabricaCredito/ConfiguracionMesasPage";
 import DispositivoMarcacionPage from "@/pages/TalentoHumano/DispositivoMarcacion/DispositivoMarcacionPage";
 import MantenimientoGestores from "@/pages/modulo-matriculacion/pages/MantenimientoGestores";
 import LiquidacionesPage from "@/pages/TalentoHumano/Liquidaciones/LiquidacionesPage";
@@ -146,11 +144,9 @@ export const routes = [
   { path: "/compras-configuracion", element: <ConfiguracionComprasPage /> },
 
   // ====== Fábrica de crédito ======
-  { path: "/fabrica-credito", element: <FabricaCreditoPage /> },
-  { path: "/fabrica-credito/expediente/:id", element: <ExpedienteCreditoPage /> },
-  { path: "/fabrica-credito/confirmacion/:id", element: <ConfirmacionDatosPage /> },
+  { path: "/fabrica-credito", element: <SolicitudesCreditoPage /> },
+  { path: "/fabrica-credito/solicitud/:id", element: <SolicitudCreditoPage /> },
   { path: "/fabrica-credito-simulador", element: <SimuladorCuotaPage /> },
-  { path: "/fabrica-credito-configuracion", element: <ConfiguracionMesasPage /> },
   { path: "/subir-inventario-open", element: <IndexSubirInventarioOpen /> },
   { path: "/premio-mastermoto", element: <RevisionPremiosIndex /> },
   { path: "/entregar-premio", element: <ConfirmarEntregaPremioCliente /> },

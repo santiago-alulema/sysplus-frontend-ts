@@ -8,11 +8,15 @@ export type EstadoOrdenCompra =
 
 export type FiltroContabilidad = 'FACTURADAS' | 'POR_FACTURAR' | 'TODAS';
 
+/** MENSUAL o ANUAL; null/undefined = la categoría no controla presupuesto. */
+export type PeriodicidadPresupuesto = 'MENSUAL' | 'ANUAL';
+
 export interface TipoCompra {
   id: number;
   codigo: string;
   nombre: string;
   usaContrato: boolean;
+  periodicidadPresupuesto?: PeriodicidadPresupuesto | null;
 }
 
 export interface ProveedorErp {
@@ -79,6 +83,10 @@ export interface OrdenCompraDetalle extends OrdenCompraListado {
   puedeAnular: boolean;
   puedeMarcarSolicitada: boolean;
   puedeRegistrarFactura: boolean;
+  /** Solo en órdenes pendientes de categorías con presupuesto (situación del período actual). */
+  presupuesto?: EstadoPresupuesto;
+  /** En órdenes aprobadas: período al que se cargó (ej. "noviembre 2026"). */
+  periodoPresupuesto?: string;
   adjuntos: OrdenCompraAdjunto[];
   historial: OrdenCompraHistorial[];
 }
@@ -138,6 +146,7 @@ export interface CategoriaConfig {
   nombre: string;
   estaActivo: boolean;
   usaContrato: boolean;
+  periodicidadPresupuesto?: PeriodicidadPresupuesto | null;
   gruposIds: number[];
 }
 
@@ -162,4 +171,60 @@ export interface UsuarioCompras {
   correo?: string;
   estaActivo: boolean;
   gruposIds: number[];
+}
+
+// ---------- Presupuestos ----------
+/** Situación del presupuesto de una categoría en el período actual. */
+export interface EstadoPresupuesto {
+  tipoCompraId: number;
+  categoria: string;
+  periodicidad: PeriodicidadPresupuesto;
+  anio: number;
+  mes?: number;
+  /** Ej. "diciembre 2026" o "año 2026" */
+  periodo: string;
+  tienePresupuesto: boolean;
+  presupuesto: number;
+  /** Órdenes aprobadas en el período (por fecha de aprobación). */
+  ejecutado: number;
+  /** Órdenes pendientes de aprobación. */
+  reservado: number;
+  /** Presupuesto − ejecutado − reservado */
+  disponible: number;
+  /** Presupuesto − ejecutado (saldo que se puede aprobar). */
+  saldoParaAprobar: number;
+  montoOrden?: number;
+  alcanza: boolean;
+  mensaje?: string;
+}
+
+export interface PresupuestoPeriodo {
+  mes?: number;
+  periodo: string;
+  /** undefined = no registrado */
+  presupuesto?: number;
+  ejecutado: number;
+  reservado: number;
+  disponible?: number;
+  esPeriodoActual: boolean;
+  usuarioModificacion?: string;
+  fechaModificacion?: string;
+}
+
+export interface PresupuestoCategoria {
+  tipoCompraId: number;
+  categoria: string;
+  estaActiva: boolean;
+  periodicidad: PeriodicidadPresupuesto;
+  anio: number;
+  totalPresupuesto: number;
+  totalEjecutado: number;
+  periodos: PresupuestoPeriodo[];
+}
+
+export interface GuardarPresupuestos {
+  tipoCompraId: number;
+  anio: number;
+  /** monto con punto decimal; vacío = quitar el presupuesto del período */
+  montos: { mes?: number | null; monto?: string | null }[];
 }

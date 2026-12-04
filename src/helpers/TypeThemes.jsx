@@ -367,8 +367,9 @@ export const crearTema = (modo = "light") => {
 
     MuiLinearProgress: {
       styleOverrides: {
-        root: { backgroundColor: alpha(MARCA.amarillo, 0.2) },
-        bar: { backgroundColor: oscuro ? MARCA.amarillo : MARCA.tinta },
+        // Solo el color primario usa la marca; warning/error/success conservan su color
+        colorPrimary: { backgroundColor: alpha(MARCA.amarillo, 0.2) },
+        barColorPrimary: { backgroundColor: oscuro ? MARCA.amarillo : MARCA.tinta },
       },
     },
     MuiCircularProgress: { styleOverrides: { colorPrimary: { color: oscuro ? MARCA.amarillo : MARCA.tinta } } },

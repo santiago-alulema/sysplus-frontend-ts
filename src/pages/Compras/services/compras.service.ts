@@ -5,10 +5,12 @@ import { Decrypt_User } from '@/services/Storage_Service';
 import type {
   CategoriaConfig,
   Contrato,
+  EstadoPresupuesto,
   EstadoOrdenCompra,
   FiltroContabilidad,
   GrupoCompras,
   GuardarCategoria,
+  GuardarPresupuestos,
   GuardarGrupo,
   NuevaFactura,
   NuevaOrdenCompra,
@@ -16,6 +18,7 @@ import type {
   OrdenCompraDetalle,
   OrdenCompraListado,
   PermisosCompras,
+  PresupuestoCategoria,
   ProveedorErp,
   TipoCompra,
   UsuarioCompras
@@ -63,6 +66,18 @@ export const buscarProveedores = async (filtro: string): Promise<ProveedorErp[]>
     headers: autorizacion()
   });
   return data;
+};
+
+/**
+ * Presupuesto del período actual de una categoría (null si la categoría no controla presupuesto).
+ * Sin alerta global: se consulta mientras el usuario llena el formulario.
+ */
+export const obtenerEstadoPresupuesto = async (tipoCompraId: number, monto?: string): Promise<EstadoPresupuesto | null> => {
+  const { data, status } = await axios.get<EstadoPresupuesto | ''>(`${BASE_URL}${CATALOGOS}/presupuesto`, {
+    params: { tipoCompraId, monto: monto || undefined },
+    headers: autorizacion()
+  });
+  return status === 204 || !data ? null : data;
 };
 
 // ---------- Órdenes ----------
@@ -140,6 +155,11 @@ export const guardarCategoria = (id: number | null, dto: GuardarCategoria) =>
   id === null
     ? request<CategoriaConfig>('post', `${CONFIG}/categorias`, dto)
     : request<CategoriaConfig>('put', `${CONFIG}/categorias/${id}`, dto);
+
+export const listarPresupuestos = (anio: number) =>
+  request<PresupuestoCategoria[]>('get', `${CONFIG}/presupuestos`, undefined, { anio });
+export const guardarPresupuestos = (dto: GuardarPresupuestos) =>
+  request<PresupuestoCategoria>('put', `${CONFIG}/presupuestos`, dto);
 
 export const listarGrupos = () => request<GrupoCompras[]>('get', `${CONFIG}/grupos`);
 export const guardarGrupo = (id: number | null, dto: GuardarGrupo) =>

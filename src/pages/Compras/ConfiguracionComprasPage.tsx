@@ -8,6 +8,7 @@ import {
   CircularProgress,
   FormControlLabel,
   Grid,
+  MenuItem,
   Stack,
   Tab,
   Tabs,
@@ -21,7 +22,7 @@ import CustomDataGridTs, { type DataGridColumn } from '@/componentesCommons/Data
 import CustomModalTs from '@/componentesCommons/CustomModalTs';
 import type { IActionConfig } from '@/componentesCommons/DataGridCommon/IActionConfig';
 import { showAlert } from '@/utils/modalAlerts';
-import type { CategoriaConfig, GrupoCompras, UsuarioCompras } from './models/compras.models';
+import type { CategoriaConfig, GrupoCompras, PeriodicidadPresupuesto, UsuarioCompras } from './models/compras.models';
 import {
   guardarCategoria,
   guardarGrupo,
@@ -31,8 +32,10 @@ import {
   listarUsuariosCompras
 } from './services/compras.service';
 import { usePermisosCompras } from './hooks';
+import PresupuestosPanel from './components/PresupuestosPanel';
 
-type Pestania = 'categorias' | 'grupos' | 'usuarios';
+type Pestania = 'categorias' | 'presupuestos' | 'grupos' | 'usuarios';
+const ETIQUETA_PERIODICIDAD: Record<PeriodicidadPresupuesto, string> = { MENSUAL: 'Mensual', ANUAL: 'Anual' };
 const siNo = (v: boolean) => (v ? 'Sí' : 'No');
 const accionEditar = <T,>(onClick: (r: T) => void): IActionConfig<T>[] => [
   { tooltip: 'Editar', icon: <EditIcon />, sizeIcon: 'small', typeInput: 'icon', onClick }
@@ -70,11 +73,17 @@ const ConfiguracionComprasPage = () => {
 
   // ---------- Columnas ----------
   const colCategorias: readonly DataGridColumn<CategoriaConfig>[] = [
-    { name: 'codigo', title: 'Código', width: '15%' },
-    { name: 'nombre', title: 'Nombre', width: '20%' },
-    { name: 'usaContrato', title: 'Usa contrato', width: '11%', getCellValue: (r) => siNo(r.usaContrato) },
-    { name: 'estaActivo', title: 'Activa', width: '9%', getCellValue: (r) => siNo(r.estaActivo) },
-    { name: 'grupos', title: 'Grupos con permiso', width: '37%', getCellValue: (r) => (r.gruposIds.length ? nombresGrupos(r.gruposIds) : 'Todos los usuarios') },
+    { name: 'codigo', title: 'Código', width: '14%' },
+    { name: 'nombre', title: 'Nombre', width: '18%' },
+    { name: 'usaContrato', title: 'Usa contrato', width: '10%', getCellValue: (r) => siNo(r.usaContrato) },
+    {
+      name: 'periodicidadPresupuesto',
+      title: 'Presupuesto',
+      width: '11%',
+      getCellValue: (r) => (r.periodicidadPresupuesto ? ETIQUETA_PERIODICIDAD[r.periodicidadPresupuesto] : 'Sin control')
+    },
+    { name: 'estaActivo', title: 'Activa', width: '8%', getCellValue: (r) => siNo(r.estaActivo) },
+    { name: 'grupos', title: 'Grupos con permiso', width: '31%', getCellValue: (r) => (r.gruposIds.length ? nombresGrupos(r.gruposIds) : 'Todos los usuarios') },
     { name: 'actions', title: 'Acciones', width: '8%', align: 'center', hiddenFilterColumn: true, sortingEnabled: false, getCellValue: (r) => r }
   ];
   const colGrupos: readonly DataGridColumn<GrupoCompras>[] = [
@@ -112,7 +121,8 @@ const ConfiguracionComprasPage = () => {
 
   const guardarCat = () => {
     if (!categoria) return;
-    const { id, ...dto } = categoria;
+    const { id, ...resto } = categoria;
+    const dto = { ...resto, periodicidadPresupuesto: resto.periodicidadPresupuesto || null };
     if (!dto.codigo.trim() || !dto.nombre.trim()) {
       showAlert({ title: 'Datos incompletos', message: 'Código y nombre son obligatorios.', type: 'warning' });
       return;
@@ -159,7 +169,8 @@ const ConfiguracionComprasPage = () => {
   }
 
   const botonNuevo = {
-    categorias: { texto: 'Nueva categoría', accion: () => setCategoria({ id: 0, codigo: '', nombre: '', estaActivo: true, usaContrato: false, gruposIds: [] }) },
+    categorias: { texto: 'Nueva categoría', accion: () => setCategoria({ id: 0, codigo: '', nombre: '', estaActivo: true, usaContrato: false, periodicidadPresupuesto: null, gruposIds: [] }) },
+    presupuestos: null,
     grupos: { texto: 'Nuevo grupo', accion: () => setGrupo({ id: 0, nombre: '', descripcion: '', esAdministrador: false, esContabilidad: false, gestionaContratos: false, estaActivo: true, usuarios: [] }) },
     usuarios: { texto: 'Nuevo usuario', accion: () => setUsuario({ usuario: '', nombre: '', correo: '', estaActivo: true, gruposIds: [], nuevo: true }) }
   }[pestania];
@@ -180,12 +191,15 @@ const ConfiguracionComprasPage = () => {
       <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Tabs value={pestania} onChange={(_, v: Pestania) => setPestania(v)}>
           <Tab value="categorias" label="Categorías" />
+          <Tab value="presupuestos" label="Presupuestos" />
           <Tab value="grupos" label="Grupos" />
           <Tab value="usuarios" label="Usuarios" />
         </Tabs>
-        <Button variant="contained" startIcon={<AddIcon />} onClick={botonNuevo.accion}>
-          {botonNuevo.texto}
-        </Button>
+        {botonNuevo && (
+          <Button variant="contained" startIcon={<AddIcon />} onClick={botonNuevo.accion}>
+            {botonNuevo.texto}
+          </Button>
+        )}
       </Box>
 
       {pestania === 'categorias' && (
@@ -196,6 +210,7 @@ const ConfiguracionComprasPage = () => {
           <CustomDataGridTs gridId="gridCfgCategorias" rows={categorias} columns={colCategorias} actions={accionEditar<CategoriaConfig>((r) => setCategoria({ ...r }))} getRowId={(r: CategoriaConfig) => r.id} />
         </>
       )}
+      {pestania === 'presupuestos' && <PresupuestosPanel editable />}
       {pestania === 'grupos' && (
         <CustomDataGridTs gridId="gridCfgGrupos" rows={grupos} columns={colGrupos} actions={accionEditar<GrupoCompras>((r) => setGrupo({ ...r }))} getRowId={(r: GrupoCompras) => r.id} />
       )}
@@ -225,6 +240,25 @@ const ConfiguracionComprasPage = () => {
               <FormControlLabel control={<Checkbox checked={categoria.usaContrato} onChange={(e) => setCategoria({ ...categoria, usaContrato: e.target.checked })} />} label="Usa contrato" />
               <FormControlLabel control={<Checkbox checked={categoria.estaActivo} onChange={(e) => setCategoria({ ...categoria, estaActivo: e.target.checked })} />} label="Activa" />
             </Stack>
+            <TextField
+              select
+              label="Control de presupuesto"
+              value={categoria.periodicidadPresupuesto ?? ''}
+              SelectProps={{ displayEmpty: true }}
+              InputLabelProps={{ shrink: true }}
+              onChange={(e) =>
+                setCategoria({ ...categoria, periodicidadPresupuesto: (e.target.value || null) as PeriodicidadPresupuesto | null })
+              }
+              helperText={
+                categoria.periodicidadPresupuesto
+                  ? 'Registre los montos en la pestaña Presupuestos. Sin monto para el período no se pueden crear ni aprobar órdenes.'
+                  : 'Las órdenes de esta categoría no se controlan contra un presupuesto.'
+              }
+            >
+              <MenuItem value="">Sin presupuesto</MenuItem>
+              <MenuItem value="MENSUAL">Mensual (un monto por mes)</MenuItem>
+              <MenuItem value="ANUAL">Anual (un monto por año)</MenuItem>
+            </TextField>
             {selectorGrupos(categoria.gruposIds, (ids) => setCategoria({ ...categoria, gruposIds: ids }), 'Grupos con permiso', 'Vacío = todos los usuarios')}
             <Stack direction="row" spacing={2} justifyContent="flex-end">
               <Button onClick={() => setCategoria(null)} disabled={guardando}>Cancelar</Button>

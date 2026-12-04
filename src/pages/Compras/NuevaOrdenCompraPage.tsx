@@ -16,12 +16,20 @@ import { useNavigate } from 'react-router-dom';
 import BasePage from '@/componentesCommons/BasePage';
 import CustomModalTs from '@/componentesCommons/CustomModalTs';
 import { showAlert } from '@/utils/modalAlerts';
-import type { Contrato, ProveedorErp, TipoCompra } from './models/compras.models';
-import { contratosDisponibles, crearOrdenCompra, mensajeError, obtenerPdfContrato, obtenerTiposCompra } from './services/compras.service';
+import type { Contrato, EstadoPresupuesto, ProveedorErp, TipoCompra } from './models/compras.models';
+import {
+  contratosDisponibles,
+  crearOrdenCompra,
+  mensajeError,
+  obtenerEstadoPresupuesto,
+  obtenerPdfContrato,
+  obtenerTiposCompra
+} from './services/compras.service';
 import { formatearFechaCorta, formatearMoneda } from './configs/formatos';
 import ProveedorAutocomplete from './components/ProveedorAutocomplete';
 import SelectorPdf from './components/SelectorPdf';
 import VisorPdf from './components/VisorPdf';
+import ResumenPresupuesto from './components/ResumenPresupuesto';
 
 const NuevaOrdenCompraPage = () => {
   const navigate = useNavigate();
@@ -38,6 +46,8 @@ const NuevaOrdenCompraPage = () => {
   const [archivo, setArchivo] = useState<File | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [intentoEnviar, setIntentoEnviar] = useState(false);
+  const [presupuesto, setPresupuesto] = useState<EstadoPresupuesto | null>(null);
+  const [cargandoPresupuesto, setCargandoPresupuesto] = useState(false);
 
   useEffect(() => {
     obtenerTiposCompra()
@@ -74,13 +84,36 @@ const NuevaOrdenCompraPage = () => {
   const montoNumero = useMemo(() => Number(monto), [monto]);
   const montoValido = /^\d+(\.\d{1,2})?$/.test(monto) && montoNumero > 0;
 
+  // Presupuesto de la categoría (si lo controla): se recalcula al cambiar categoría o monto
+  const controlaPresupuesto = !!tipo?.periodicidadPresupuesto;
+  useEffect(() => {
+    if (!controlaPresupuesto || tipoCompraId === '') {
+      setPresupuesto(null);
+      return;
+    }
+    let vigente = true;
+    setCargandoPresupuesto(true);
+    const t = setTimeout(() => {
+      obtenerEstadoPresupuesto(tipoCompraId, montoValido ? monto : undefined)
+        .then((e) => vigente && setPresupuesto(e))
+        .catch(() => vigente && setPresupuesto(null))
+        .finally(() => vigente && setCargandoPresupuesto(false));
+    }, 350);
+    return () => {
+      vigente = false;
+      clearTimeout(t);
+    };
+  }, [controlaPresupuesto, tipoCompraId, monto, montoValido]);
+
   const errores = {
     proveedor: !proveedor ? 'Seleccione el proveedor' : '',
     tipo: tipoCompraId === '' ? 'Seleccione la categoría' : '',
     contrato: exigeContrato && !contratoId ? 'Esta categoría exige un contrato vigente' : '',
     monto: !montoValido ? 'Ingrese un monto válido (ej. 1250.50)' : '',
-    archivo: !archivo ? 'Adjunte el PDF de la compra' : ''
+    archivo: !archivo ? 'Adjunte el PDF de la compra' : '',
+    presupuesto: presupuesto && !presupuesto.alcanza ? 'La orden no cabe en el presupuesto' : ''
   };
+  const bloqueadaPorPresupuesto = !!errores.presupuesto;
   const formularioValido = Object.values(errores).every((e) => !e);
   const mostrarError = (campo: keyof typeof errores) => intentoEnviar && !!errores[campo];
 
@@ -166,6 +199,12 @@ const NuevaOrdenCompraPage = () => {
           />
         </Grid>
 
+        {controlaPresupuesto && (
+          <Grid item xs={12}>
+            <ResumenPresupuesto estado={presupuesto} modo="nueva" cargando={cargandoPresupuesto} />
+          </Grid>
+        )}
+
         {exigeContrato && (
           <Grid item xs={12}>
             {!proveedor ? (
@@ -240,7 +279,13 @@ const NuevaOrdenCompraPage = () => {
             <Button variant="outlined" onClick={() => navigate('/compras-mis-solicitudes')} disabled={enviando}>
               Cancelar
             </Button>
-            <Button variant="contained" startIcon={<SendIcon />} onClick={enviar} disabled={enviando}>
+            <Button
+              variant="contained"
+              startIcon={<SendIcon />}
+              onClick={enviar}
+              disabled={enviando || bloqueadaPorPresupuesto}
+              title={bloqueadaPorPresupuesto ? 'La orden supera el presupuesto disponible' : undefined}
+            >
               {enviando ? 'Enviando…' : 'Enviar a aprobación'}
             </Button>
           </Stack>

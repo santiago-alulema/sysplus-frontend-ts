@@ -10,6 +10,7 @@ import { obtenerOrdenesContabilidad } from './services/compras.service';
 import { columnasOrdenCompra } from './configs/columnasOrdenCompra';
 import { formatearMoneda } from './configs/formatos';
 import DetalleOrdenCompra from './components/DetalleOrdenCompra';
+import PresupuestosPanel from './components/PresupuestosPanel';
 import { usePermisosCompras } from './hooks';
 
 const PESTANIAS: { filtro: FiltroContabilidad; titulo: string }[] = [
@@ -21,6 +22,7 @@ const PESTANIAS: { filtro: FiltroContabilidad; titulo: string }[] = [
 const ContabilidadComprasPage = () => {
   const permisos = usePermisosCompras();
   const [filtro, setFiltro] = useState<FiltroContabilidad>('FACTURADAS');
+  const [verPresupuestos, setVerPresupuestos] = useState(false);
   const [ordenes, setOrdenes] = useState<OrdenCompraListado[]>([]);
   const [ordenSeleccionada, setOrdenSeleccionada] = useState<string | null>(null);
 
@@ -72,12 +74,24 @@ const ContabilidadComprasPage = () => {
   return (
     <BasePage title="Compras - Contabilidad">
       <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}>
-        <Tabs value={filtro} onChange={(_, v: FiltroContabilidad) => setFiltro(v)}>
+        <Tabs
+          value={verPresupuestos ? 'PRESUPUESTOS' : filtro}
+          onChange={(_, v: FiltroContabilidad | 'PRESUPUESTOS') => {
+            setVerPresupuestos(v === 'PRESUPUESTOS');
+            if (v !== 'PRESUPUESTOS') setFiltro(v);
+          }}
+        >
           {PESTANIAS.map((p) => (
             <Tab key={p.filtro} value={p.filtro} label={p.titulo} />
           ))}
+          <Tab value="PRESUPUESTOS" label="Presupuestos" />
         </Tabs>
       </Box>
+
+      {verPresupuestos ? (
+        <PresupuestosPanel editable={false} />
+      ) : (
+        <>
 
       <Stack direction="row" spacing={3} mb={2}>
         <Typography variant="body2" color="text.secondary">
@@ -98,6 +112,8 @@ const ContabilidadComprasPage = () => {
         searchLabel="Buscar"
         titleEmptyTable="No hay órdenes en esta pestaña"
       />
+        </>
+      )}
 
       <CustomModalTs open={!!ordenSeleccionada} handleClose={() => setOrdenSeleccionada(null)} width="90%" height="95vh">
         {ordenSeleccionada && <DetalleOrdenCompra ordenId={ordenSeleccionada} onCambio={cargar} />}

@@ -40,84 +40,11 @@ export const numeroONulo = (valor: string): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
-export type Opcion = { valor: string; texto: string };
-
-const op = (...valores: string[]): Opcion[] => valores.map((v) => ({ valor: v, texto: etiqueta(v) }));
-
-export const OPCIONES = {
-  resultadoDato: [
-    { valor: 'PENDIENTE', texto: 'Pendiente' },
-    { valor: 'CONFIRMADO', texto: 'Confirmado' },
-    { valor: 'CORREGIDO', texto: 'Corregido' },
-    { valor: 'NO_CONFIRMADO', texto: 'No confirmado' }
-  ],
-  resultadoReferencia: [
-    { valor: 'PENDIENTE', texto: 'Pendiente' },
-    { valor: 'CONFIRMADO', texto: 'Confirmado' },
-    { valor: 'NO_CONFIRMADO', texto: 'No confirma datos' },
-    { valor: 'NO_CONTESTA', texto: 'No contesta' },
-    { valor: 'NUMERO_ERRADO', texto: 'Número errado' }
-  ],
-  tipoReferencia: [
-    { valor: 'PERSONAL', texto: 'Personal' },
-    { valor: 'COMERCIAL', texto: 'Comercial' },
-    { valor: 'BANCARIA', texto: 'Bancaria / crediticia' },
-    { valor: 'LABORAL', texto: 'Laboral' }
-  ],
-  comportamientoPago: op('EXCELENTE', 'BUENO', 'REGULAR', 'MALO'),
-  tipoCuenta: op('AHORROS', 'CORRIENTE', 'TARJETA_CREDITO'),
-  ubicabilidad: op('UBICADO', 'NO_UBICADO', 'DIRECCION_INCORRECTA'),
-  zona: op('URBANA', 'URBANO_MARGINAL', 'RURAL'),
-  tipoVivienda: op('CASA', 'DEPARTAMENTO', 'CUARTO', 'MEDIA_AGUA', 'OTRO'),
-  tipoConstruccion: [
-    { valor: 'HORMIGON', texto: 'Hormigón' },
-    { valor: 'MIXTA', texto: 'Mixta' },
-    { valor: 'MADERA', texto: 'Madera' },
-    { valor: 'CANA', texto: 'Caña' },
-    { valor: 'OTRO', texto: 'Otro' }
-  ],
-  accesibilidad: op('BUENA', 'REGULAR', 'MALA'),
-  seguridad: op('ALTA', 'MEDIA', 'BAJA'),
-  siNo: [
-    { valor: 'SI', texto: 'Sí' },
-    { valor: 'NO', texto: 'No' }
-  ],
-  tenencia: op('PROPIA', 'ARRENDADA', 'FAMILIAR', 'PRESTADA'),
-  resultadoVerificacion: op('PENDIENTE', 'FAVORABLE', 'DESFAVORABLE'),
-  pantalla: [
-    { valor: 'GENERAL', texto: 'General (datos de compra, documentos)' },
-    { valor: 'CONFIRMACION_DATOS', texto: 'Confirmación de datos' },
-    { valor: 'VERIFICACION_TERRENO', texto: 'Verificación de terreno' },
-    { valor: 'ANALISIS', texto: 'Análisis y calificación' }
-  ],
-  colores: ['default', 'primary', 'secondary', 'info', 'success', 'warning', 'error']
-} satisfies Record<string, Opcion[] | string[]>;
-
-export const COLOR_RESULTADO: Record<string, 'default' | 'success' | 'error' | 'warning' | 'info'> = {
-  PENDIENTE: 'warning',
-  CONFIRMADO: 'success',
-  CORREGIDO: 'info',
-  NO_CONFIRMADO: 'error',
-  NO_CONTESTA: 'warning',
-  NUMERO_ERRADO: 'error',
-  FAVORABLE: 'success',
-  DESFAVORABLE: 'error',
-  APROBADO: 'success',
-  RECHAZADO: 'error',
-  ATENDIDO: 'success',
-  ANULADO: 'default'
+/** Semáforo de Openbravo: G verde, Y amarillo, O naranja, R rojo, W blanco (sin iniciar). */
+export const SEMAFORO: Record<string, { texto: string; color: string }> = {
+  G: { texto: 'Verde', color: '#2e7d32' },
+  Y: { texto: 'Amarillo', color: '#f9a825' },
+  O: { texto: 'Naranja', color: '#ef6c00' },
+  R: { texto: 'Rojo', color: '#c62828' },
+  W: { texto: 'Sin iniciar', color: '#bdbdbd' }
 };
-
-/** Pestaña del expediente que corresponde a la pantalla de la mesa. */
-export const TAB_POR_PANTALLA: Record<string, string> = {
-  GENERAL: 'compra',
-  CONFIRMACION_DATOS: 'confirmacion',
-  VERIFICACION_TERRENO: 'verificacion',
-  ANALISIS: 'analisis'
-};
-
-/** Ruta de trabajo según la pantalla de la mesa en la que está el expediente. */
-export const rutaExpediente = (expedienteId: string, pantalla: string) =>
-  pantalla === 'CONFIRMACION_DATOS'
-    ? `/fabrica-credito/confirmacion/${expedienteId}`
-    : `/fabrica-credito/expediente/${expedienteId}?tab=${TAB_POR_PANTALLA[pantalla] ?? 'solicitud'}`;
