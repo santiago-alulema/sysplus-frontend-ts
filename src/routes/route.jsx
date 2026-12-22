@@ -131,6 +131,7 @@ import CrearSolicitudTransferencia from "@/pages/modulo-logistica/pages/CrearSol
 import AdministradorSolicitudes from "@/pages/modulo-logistica/pages/AdministradorSolicitudes";
 import SolicitudesTransferencia from "@/pages/modulo-logistica/pages/SolicitudesTransferencia";
 import MantenimientoTablasSolicitudes from "@/pages/modulo-logistica/pages/MantenimientoTablasSolicitudes";
+import ReporteTransferenciaMotos from "@/pages/modulo-logistica/pages/ReporteTransferenciaMotos";
 
 export const routes = [
 
@@ -196,6 +197,8 @@ export const routes = [
   { path: "/administracion-solicitudes-transferencia", element: <AdministradorSolicitudes /> },
   { path: "/aprobacion-transferecncias-agencia-solicitante", element: <SolicitudesTransferencia /> },
   { path: "/mantenimiento-tabla-transferencias", element: <MantenimientoTablasSolicitudes /> },
+  { path: "/reporte-transferencias-motos", element: <ReporteTransferenciaMotos/> },
+
 
 // -----------
 

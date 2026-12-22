@@ -136,6 +136,13 @@ declare module 'react' {
         HTMLElement
       >;
 
+      "mf-reporte-solicitudes": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+
+      
+
     }
   }
 }
