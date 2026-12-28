@@ -14,6 +14,10 @@ export interface SolicitudItem {
   agencia?: string | null;
   producto?: string | null;
   condicionPago?: string | null;
+  /** Forma de pago elegida en la web, ej. "CREDITO 24 MES". */
+  formaPago?: string | null;
+  /** Plazo en meses (null = contado / tarjeta). */
+  plazoMeses?: number | null;
   situacion: Situacion;
   sscfCreditOperationId?: string | null;
   numeroOperacion?: string | null;
@@ -63,8 +67,15 @@ export interface Solicitud {
   salarioMensual: number;
   mProductId?: string | null;
   producto?: string | null;
+  /** Código en Openbravo (m_product.value); el sufijo indica el año, ej. MDAYDO-009-27. */
+  productoCodigo?: string | null;
+  /** Año del modelo. */
+  productoAnio?: string | null;
+  productoCategoria?: string | null;
   condicionPago?: string | null;
   formaPago?: string | null;
+  formaPagoNombre?: string | null;
+  plazoMeses?: number | null;
   adOrgId?: string | null;
   agencia?: string | null;
   sscfCreditOperationId?: string | null;

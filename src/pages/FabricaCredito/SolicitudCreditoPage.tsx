@@ -52,6 +52,8 @@ const SolicitudCreditoPage = () => {
             <SituacionChip valor={solicitud.situacion} />
             <Typography variant="body2" color="text.secondary">
               {solicitud.cedula} · {solicitud.agencia ?? 'Sin agencia'} · recibida {fechaHora(solicitud.fechaSolicitud)}
+              {solicitud.productoCodigo && ` · ${solicitud.productoCodigo}${solicitud.productoAnio ? ` (${solicitud.productoAnio})` : ''}`}
+              {solicitud.plazoMeses && ` · ${solicitud.plazoMeses} meses`}
             </Typography>
           </Stack>
 

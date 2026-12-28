@@ -126,6 +126,8 @@ import SimuladorCuotaPage from "@/pages/FabricaCredito/SimuladorCuotaPage";
 import DispositivoMarcacionPage from "@/pages/TalentoHumano/DispositivoMarcacion/DispositivoMarcacionPage";
 import MantenimientoGestores from "@/pages/modulo-matriculacion/pages/MantenimientoGestores";
 import LiquidacionesPage from "@/pages/TalentoHumano/Liquidaciones/LiquidacionesPage";
+import ImpuestoRentaPage from "@/pages/TalentoHumano/ImpuestoRenta/ImpuestoRentaPage";
+import CruceNominaPage from "@/pages/TalentoHumano/CruceNomina/CruceNominaPage";
 import SeguimientoSolicitudesRealizadas from "@/pages/modulo-logistica/pages/SeguimientoSolicitudesRealizadas";
 import CrearSolicitudTransferencia from "@/pages/modulo-logistica/pages/CrearSolicitudTransferencia";
 import AdministradorSolicitudes from "@/pages/modulo-logistica/pages/AdministradorSolicitudes";
@@ -140,6 +142,8 @@ export const routes = [
   // ====== Talento Humano ======
   { path: "/th-dispositivo-marcacion", element: <DispositivoMarcacionPage /> },
   { path: "/th-liquidaciones", element: <LiquidacionesPage /> },
+  { path: "/th-impuesto-renta", element: <ImpuestoRentaPage /> },
+  { path: "/th-cruce-nomina", element: <CruceNominaPage /> },
 
   // ====== Compras ======
   { path: "/compras-nueva-orden", element: <NuevaOrdenCompraPage /> },
