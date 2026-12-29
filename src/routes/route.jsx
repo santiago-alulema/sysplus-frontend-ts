@@ -134,6 +134,11 @@ import AdministradorSolicitudes from "@/pages/modulo-logistica/pages/Administrad
 import SolicitudesTransferencia from "@/pages/modulo-logistica/pages/SolicitudesTransferencia";
 import MantenimientoTablasSolicitudes from "@/pages/modulo-logistica/pages/MantenimientoTablasSolicitudes";
 import ReporteTransferenciaMotos from "@/pages/modulo-logistica/pages/ReporteTransferenciaMotos";
+import SolicitadViaticos from "@/pages/Modulo_Contabilidad/feature/liquidacion-viaticos/SolicitadViaticos";
+import AdministracionViaticos from "@/pages/Modulo_Contabilidad/feature/liquidacion-viaticos/AdministracionViaticos";
+import JustificacionViaticos from "@/pages/Modulo_Contabilidad/feature/liquidacion-viaticos/JustificacionViaticos";
+import AdministracionJustificacionViaticos from "@/pages/Modulo_Contabilidad/feature/liquidacion-viaticos/AdministracionJustificacionViaticos";
+import ConfirmacionDepositoViaticos from "@/pages/Modulo_Contabilidad/feature/liquidacion-viaticos/ConfirmacionDepositoViaticos";
 
 export const routes = [
 
@@ -176,6 +181,18 @@ export const routes = [
   { path: "/administracion-empleados-inventario", element: <EmpleadosInventarioPage /> },
   { path: "/administracion-valores-matriculacion", element: <ValoresMatriculacionIndex /> },
   
+
+  
+// ---------------- CONTABILIDAD -------------
+
+  { path: "/solicitud-viaticos", element: <SolicitadViaticos /> },
+  { path: "/administracion-solicitud-viatico", element: <AdministracionViaticos /> },
+  { path: "/justificacion-viaticos", element: <JustificacionViaticos /> },
+  { path: "/administracion-justificacion-viaticos", element: <AdministracionJustificacionViaticos /> },
+  { path: "/confirmacion-deposito-viaticos", element: <ConfirmacionDepositoViaticos /> },
+
+
+
 // MODULO DE MATRICULACION
   { path: "/control-matriculacion-principal", element: <ControlMatriculacion /> },
   { path: "/control-deposito-gestores", element: <ControlDepositoGestores /> },

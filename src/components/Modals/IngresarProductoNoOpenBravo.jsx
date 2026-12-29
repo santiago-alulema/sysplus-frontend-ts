@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
-import { Button, Divider,InputLabel,Select, FormControl, FormControlLabel, FormLabel, Grid, MenuItem, Paper, RadioGroup, Stack, TextField } from '@mui/material';
+import { Button, Divider, InputLabel, Select, FormControl, FormControlLabel, FormLabel, Grid, MenuItem, Paper, RadioGroup, Stack, TextField } from '@mui/material';
 import { grabar_auditoria_item } from '../../services/AuditoriaInventario_Api.js'
 import { manejoMensajes } from '../../helpers/ManejoExcepciones.js'
 import { toast } from 'react-toastify';
@@ -14,6 +14,7 @@ import { SelectSINO } from '../AuditoriaStock/SelectSINO.jsx';
 
 import Radio from '@mui/material/Radio';
 import { Height } from '@mui/icons-material';
+import { showAlert } from '@/utils/modalAlerts.js';
 
 
 
@@ -105,7 +106,7 @@ const IngresarProductoNoOpenBravo = ({ open, setOpen, titulo, mensaje, user, cod
         if (value !== 2) {
             setTypeDamageMotocycle(0)
         }
-        if ( value !== undefined) {
+        if (value !== undefined) {
             setTypeSelectionMotoCount(value)
             setCantidadBuenEstado(value === 1 ? 1 : 0);
             setCantidadMalEstado(value === 2 ? 1 : 0);
@@ -131,23 +132,23 @@ const IngresarProductoNoOpenBravo = ({ open, setOpen, titulo, mensaje, user, cod
 
         if (codigoAgencia === "" || codigoAgencia === 0 || codigoAgencia === "0")
             return toast.warn("DEBE SELECCIONAR UNA AGENCIA", { position: toast.POSITION.TOP_CENTER })
-        if (motor.trim() === "" || chasis.trim() === "" ||  descripcion.trim() === ""  || color.trim() === "")
+        if (motor.trim() === "" || chasis.trim() === "" || descripcion.trim() === "" || color.trim() === "")
             return toast.warn("TODOS LOS CAMPOS SON OBLIGATORIOS", { position: toast.POSITION.TOP_CENTER })
         if (parseInt(cantidad) === 0)
             return toast.warn("LA CANTIDAD DEL PRODUCTO NO PUEDE SER CERO", { position: toast.POSITION.TOP_CENTER })
         const isSelectCorrect = validarSelectVacios()
-        if (isSelectCorrect && tipoTomaInventario == "2" ) {
+        if (isSelectCorrect && tipoTomaInventario == "2") {
             return toast.warn("PORFAVOR REVISE QUE LOS KIT O VARIOS DE LA MOTO NO ESTE VACIO", { position: toast.POSITION.TOP_CENTER })
         }
         if (validarSelectMalEstado() && (observacion === "" || observacion === undefined)) {
             return toast.warn("KIT O VARIOS EN ESTADO DAÑANO O FALTANTE, ESCRIBA UNA OBSERVACION", { position: toast.POSITION.TOP_CENTER })
         }
-        
-        if (typeSelectionMotoCount === 0 ) {
+
+        if (typeSelectionMotoCount === 0) {
             return toast.warn("POR FAVOR ELEIJA EL ESTADO DEL ITEM", { position: toast.POSITION.TOP_CENTER })
         }
 
-        if (typeSelectionMotoCount === 2 && typeDamageMotocycle === 0  ) {
+        if (typeSelectionMotoCount === 2 && typeDamageMotocycle === 0) {
             return toast.warn("ELIJA EL TIPO DE DAÑO DE LA MOTO", { position: toast.POSITION.TOP_CENTER })
         }
 
@@ -221,7 +222,7 @@ const IngresarProductoNoOpenBravo = ({ open, setOpen, titulo, mensaje, user, cod
 
         return codigoGenerado;
     }
-    
+
     const setCountProduct = (e) => {
         const inputValue = e.target.value.replace(/[^0-9]/g, '');
         if (inputValue === "") {
@@ -230,7 +231,7 @@ const IngresarProductoNoOpenBravo = ({ open, setOpen, titulo, mensaje, user, cod
             setCantidad(parseInt(inputValue));
         }
     }
- 
+
     return (
         <>
             <Modal
@@ -267,33 +268,75 @@ const IngresarProductoNoOpenBravo = ({ open, setOpen, titulo, mensaje, user, cod
                                     value={descripcion}
                                     onChange={(e) => setDescripcion(e.target.value)}
                                     fullWidth />) : (
-                                        
+
                                 <DescripcionItem key={counterComponent}
-                                                 organizations={organizations} // Estado de organizaciones
-                                                 setOrganizations={setOrganizations} 
-                                                 setDescriptionProduct={setDescripcion}
-                                                 setCodProducto={setCodProducto}
-                                                 categoria='MOTOS' />
+                                    organizations={organizations} // Estado de organizaciones
+                                    setOrganizations={setOrganizations}
+                                    setDescriptionProduct={setDescripcion}
+                                    setCodProducto={setCodProducto}
+                                    categoria='MOTOS' />
                             )}
                         </Grid>
                         <Grid item sm={12}>
                             <Divider>LLENAR SI ES MOTO</Divider>
                         </Grid>
                         <Grid item sm={6}>
-                            <TextField id="MOTOR"
+                            <TextField
+                                id="MOTOR"
                                 label="MOTOR"
                                 variant="outlined"
                                 value={motor}
                                 onChange={(e) => setMotor(e.target.value)}
-                                fullWidth />
+                                onKeyDown={(e) => {
+                                    if (e.key !== "Enter") return;
+
+                                    e.preventDefault();
+
+                                    const [mot, cha] = motor.split(/\s*[-']\s*/);
+
+                                    if (!mot || !cha) {
+                                        showAlert({
+                                            title: "Error",
+                                            type: "error",
+                                            message: "No cumple con el formato establecido"
+                                        });
+                                        return;
+                                    }
+
+                                    setMotor(mot);
+                                    setChasis(cha);
+                                }}
+                                fullWidth
+                            />
                         </Grid>
                         <Grid item sm={6}>
-                            <TextField id="CHASIS"
+                            <TextField
+                                id="CHASIS"
                                 label="CHASIS"
                                 variant="outlined"
                                 value={chasis}
                                 onChange={(e) => setChasis(e.target.value)}
-                                fullWidth />
+                                onKeyDown={(e) => {
+                                    if (e.key !== "Enter") return;
+
+                                    e.preventDefault();
+
+                                    const [mot, cha] = chasis.split(/\s*[-']\s*/);
+
+                                    if (!mot || !cha) {
+                                        showAlert({
+                                            title: "Error",
+                                            type: "error",
+                                            message: "No cumple con el formato establecido"
+                                        });
+                                        return;
+                                    }
+
+                                    setMotor(mot);
+                                    setChasis(cha);
+                                }}
+                                fullWidth
+                            />
                         </Grid>
                         <Grid item sm={6}>
                             <TextField id="COLOR"
@@ -304,45 +347,45 @@ const IngresarProductoNoOpenBravo = ({ open, setOpen, titulo, mensaje, user, cod
                                 fullWidth />
                         </Grid>
                         <Grid item md={6}>
+                            <FormControl sx={{ width: '100%', marginTop: '15px' }}  >
+                                <InputLabel id="demo-simple-select-label">ESTADO MOTO</InputLabel>
+                                <Select
+                                    labelId="demo-simple-select-label"
+                                    id="demo-simple-select"
+                                    label="Age"
+                                    value={typeSelectionMotoCount}
+                                    onChange={(e) => getCountGoodOrBatStatus(e.target.value)}
+                                >
+                                    <MenuItem value={0}>-- ESTADO --</MenuItem>
+                                    <MenuItem value={1}>BUEN ESTADO</MenuItem>
+                                    <MenuItem value={2}>MAL ESTADO</MenuItem>
+
+                                </Select>
+                            </FormControl>
+                            {typeSelectionMotoCount === 2 ?
                                 <FormControl sx={{ width: '100%', marginTop: '15px' }}  >
-                                    <InputLabel id="demo-simple-select-label">ESTADO MOTO</InputLabel>
+                                    <InputLabel id="demo-simple-select-label">TIPO DE DAÑO</InputLabel>
                                     <Select
                                         labelId="demo-simple-select-label"
                                         id="demo-simple-select"
-                                        label="Age"
-                                        value={typeSelectionMotoCount}
-                                        onChange={(e) => getCountGoodOrBatStatus(e.target.value)}
+                                        label="DamageMotocycle"
+                                        value={typeDamageMotocycle}
+                                        onChange={(e) => setTypeDamageMotocycle(e.target.value)}
                                     >
-                                        <MenuItem value={0}>-- ESTADO --</MenuItem>
-                                        <MenuItem value={1}>BUEN ESTADO</MenuItem>
-                                        <MenuItem value={2}>MAL ESTADO</MenuItem>
-
+                                        <MenuItem value={0}>-- SELECCIONE --</MenuItem>
+                                        <MenuItem value={1}>RAYADO</MenuItem>
+                                        <MenuItem value={2}>GOLPEADO</MenuItem>
+                                        <MenuItem value={3}>ROTO</MenuItem>
+                                        <MenuItem value={4}>INCOMPLETO</MenuItem>
+                                        <MenuItem value={5}>DAÑO EN LA MOTO</MenuItem>
                                     </Select>
                                 </FormControl>
-                                {typeSelectionMotoCount === 2 ?
-                                    <FormControl sx={{ width: '100%', marginTop: '15px' }}  >
-                                        <InputLabel id="demo-simple-select-label">TIPO DE DAÑO</InputLabel>
-                                        <Select
-                                            labelId="demo-simple-select-label"
-                                            id="demo-simple-select"
-                                            label="DamageMotocycle"
-                                            value={typeDamageMotocycle}
-                                            onChange={(e) => setTypeDamageMotocycle(e.target.value)}
-                                        >
-                                            <MenuItem value={0}>-- SELECCIONE --</MenuItem>
-                                            <MenuItem value={1}>RAYADO</MenuItem>
-                                            <MenuItem value={2}>GOLPEADO</MenuItem>
-                                            <MenuItem value={3}>ROTO</MenuItem>
-                                            <MenuItem value={4}>INCOMPLETO</MenuItem>
-                                            <MenuItem value={5}>DAÑO EN LA MOTO</MenuItem>
-                                        </Select>
-                                    </FormControl>
-                                    :
-                                    null
-                                }
-                            </Grid>
-                        
-                        <Grid item sm={12} sx={{display: (tipoTomaInventario == "1" ? "none":"block")}}>
+                                :
+                                null
+                            }
+                        </Grid>
+
+                        <Grid item sm={12} sx={{ display: (tipoTomaInventario == "1" ? "none" : "block") }}>
                             <Paper elevation={3}
                                 style={{
                                     marginTop: 10,
@@ -454,7 +497,7 @@ const IngresarProductoNoOpenBravo = ({ open, setOpen, titulo, mensaje, user, cod
                                 onChange={(e) => setObservacion(e.target.value)}
                             />
                         </Grid>
-                        
+
                         <Grid item sm={12}>
                             <Button variant="contained"
                                 size='large'

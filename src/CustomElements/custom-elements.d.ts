@@ -141,6 +141,29 @@ declare module 'react' {
         HTMLElement
       >;
 
+
+      "mf-solicitud-viaticos": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+      "mf-administracion-solicitud-viatico": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+      "mf-justificacion-viaticos": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+      "mf-administracion-justificacion-viaticos": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+      "mf-confirmacion-deposito-viaticos": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+
+
       
 
     }
