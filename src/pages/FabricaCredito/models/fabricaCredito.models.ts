@@ -86,6 +86,7 @@ export interface Solicitud {
   fechaCargaOpenbravo?: string | null;
   usuarioCargaOpenbravo?: string | null;
   puedeGestionar: boolean;
+  entrada: boolean;
   cargas: CargaOpenbravo[];
 }
 

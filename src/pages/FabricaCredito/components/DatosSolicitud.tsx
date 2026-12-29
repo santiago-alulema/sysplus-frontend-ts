@@ -6,6 +6,7 @@ import { Campo, Seccion } from './Comunes';
 /** Datos que el cliente llenó en la solicitud web (solo lectura). */
 const DatosSolicitud = ({ s }: { s: Solicitud }) => (
   <>
+    {console.log(s)}
     <Seccion titulo="Cliente">
       <Grid container spacing={2}>
         <Grid item xs={6} md={3}><Campo etiqueta="Cédula" valor={s.cedula} /></Grid>
@@ -45,7 +46,9 @@ const DatosSolicitud = ({ s }: { s: Solicitud }) => (
     <Seccion titulo="Compra">
       <Grid container spacing={2}>
         <Grid item xs={12} md={4}><Campo etiqueta="Producto" valor={s.producto ?? (s.mProductId ? 'No encontrado en Openbravo' : 'No eligió producto')} /></Grid>
-        <Grid item xs={6} md={2}><Campo etiqueta="Código" valor={s.productoCodigo} /></Grid>
+        <Grid item xs={6} md={2}><Campo etiqueta="Código" valor={s.productoCodigo ?? "---"} /></Grid>
+        <Grid item xs={6} md={2}><Campo etiqueta="Entrada" valor={"$ "+s.entrada } /></Grid>
+
         <Grid item xs={6} md={2}>
           <Campo etiqueta="Año del modelo" valor={s.productoAnio ? <Chip size="small" color="primary" label={s.productoAnio} /> : null} />
         </Grid>
@@ -57,7 +60,7 @@ const DatosSolicitud = ({ s }: { s: Solicitud }) => (
           />
         </Grid>
         <Grid item xs={6} md={2}><Campo etiqueta="Agencia" valor={s.agencia ?? 'Sin agencia'} /></Grid>
-        {s.productoCategoria && <Grid item xs={12}><Campo etiqueta="Categoría" valor={s.productoCategoria} /></Grid>}
+        {s.productoCategoria && <Grid item xs={6}><Campo etiqueta="Categoría" valor={s.productoCategoria} /></Grid>}
       </Grid>
     </Seccion>
   </>
