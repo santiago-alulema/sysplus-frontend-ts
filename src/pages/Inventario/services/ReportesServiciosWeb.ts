@@ -83,6 +83,89 @@ export const descargarFinalConsolidadoExcelServicioWeb = (empresaId: string, tom
     );
 
 
+
+
+
+
+
+
+
+    ////// AL CIERRE //// 
+
+    
+export const descargarReporteCierreMotosExcel_SW = (empresaId: string, tomaFisicaId: string) =>
+    request<string>(
+        'get',
+        `${ReportesEndPoint.DESCARGAR_REPORTE_CONSOLIDADO_TOMA_FISICA_MOTOS_EXCEL_CIERRE}/${empresaId}/${tomaFisicaId}`,
+        undefined,
+        undefined,
+        true
+    );
+
+
+
+
+export const descargarReporteCierreMotosPdf_SW = (empresaId: string, tomaFisicaId: string) =>
+    request<string>(
+        'get',
+        `${ReportesEndPoint.DESCARGAR_REPORTE_CONSOLIDADO_TOMA_FISICA_MOTOS_PDF_CIERRE}/${empresaId}/${tomaFisicaId}`,
+        undefined,
+        undefined,
+        true
+    );
+
+    //// AL FINAL
+
+
+    
+export const descargarReporteFinalMotosExcel_SW = (empresaId: string, tomaFisicaId: string) =>
+    request<string>(
+        'get',
+        `${ReportesEndPoint.DESCARGAR_REPORTE_CONSOLIDADO_TOMA_FISICA_MOTOS_EXCEL_FINAL}/${empresaId}/${tomaFisicaId}`,
+        undefined,
+        undefined,
+        true
+    );
+
+
+
+
+export const descargarReporteFinalMotosPdf_SW = (empresaId: string, tomaFisicaId: string) =>
+    request<string>(
+        'get',
+        `${ReportesEndPoint.DESCARGAR_REPORTE_CONSOLIDADO_TOMA_FISICA_MOTOS_PDF_FINAL}/${empresaId}/${tomaFisicaId}`,
+        undefined,
+        undefined,
+        true
+    );
+
+    //// ACCESORIOS
+
+    
+export const descargarReporteAccesoriosMotosExcel_SW = (empresaId: string, tomaFisicaId: string) =>
+    request<string>(
+        'get',
+        `${ReportesEndPoint.DESCARGAR_REPORTE_CONSOLIDADO_TOMA_FISICA_EXCEL_ACCESORIOS}/${empresaId}/${tomaFisicaId}`,
+        undefined,
+        undefined,
+        true
+    );
+
+
+
+
+export const descargarReporteAccesoriosMotosPdf_SW = (empresaId: string, tomaFisicaId: string) =>
+    request<string>(
+        'get',
+        `${ReportesEndPoint.DESCARGAR_REPORTE_CONSOLIDADO_TOMA_FISICA_PDF_ACCESORIOS}/${empresaId}/${tomaFisicaId}`,
+        undefined,
+        undefined,
+        true
+    );
+
+    ////---
+
+
 export const descargarFinalConsolidadoPdfServicioWeb = (empresaId: string, tomaFisicaId: string) =>
     request<string>(
         'get',

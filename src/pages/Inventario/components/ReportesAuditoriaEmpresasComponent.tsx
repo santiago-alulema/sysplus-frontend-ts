@@ -13,9 +13,15 @@ import {
     descargarFinalConsolidadoExcelServicioWeb,
     descargarFinalConsolidadoPdfServicioWeb,
     descargarFinalConsolidadoTXTServicioWeb,
+    descargarReporteAccesoriosMotosExcel_SW,
+    descargarReporteAccesoriosMotosPdf_SW,
+    descargarReporteCierreMotosExcel_SW,
+    descargarReporteCierreMotosPdf_SW,
     descargarReporteDiarioExcelServicioWeb,
     descargarReporteDiarioServicioWeb,
     descargarReporteFinalExcelServicioWeb,
+    descargarReporteFinalMotosExcel_SW,
+    descargarReporteFinalMotosPdf_SW,
     descargarReporteFinalPdfServicioWeb,
     descargarReporteParaReconteoServicioWeb,
     descargarReportesPorUsuariosServicioWeb
@@ -82,6 +88,24 @@ const ReportesAuditoriaEmpresasComponent = () => {
             fondo: '#fff5f5',
             servicio: () => descargarReporteFinalPdfServicioWeb(empresaId, tomaFisicaInventarioId)
         },
+         {
+            titulo: 'Consolidado final MOTOS CIERRE',
+            descripcion: 'Resultado consolidado del inventario MOTOS CIERRE.',
+            formato: 'PDF',
+            icono: <PictureAsPdfOutlinedIcon />,
+            color: '#d32f2f',
+            fondo: '#fff5f5',
+            servicio: () => descargarReporteCierreMotosPdf_SW(empresaId, tomaFisicaInventarioId)
+        },
+        {
+            titulo: 'Consolidado final MOTOS CIERRE',
+            descripcion: 'Resultado consolidado del inventario MOTOS CIERRE.',
+            formato: 'EXCEL',
+            icono: <TableViewOutlinedIcon />,
+            color: '#2e7d32',
+            fondo: '#f3faf4',
+            servicio: () => descargarReporteCierreMotosExcel_SW(empresaId, tomaFisicaInventarioId)
+        },
         {
             titulo: 'Consolidado final',
             descripcion: 'Resultado consolidado del inventario.',
@@ -100,6 +124,46 @@ const ReportesAuditoriaEmpresasComponent = () => {
             fondo: '#f3faf4',
             servicio: () => descargarFinalConsolidadoExcelServicioWeb(empresaId, tomaFisicaInventarioId)
         },
+
+         {
+            titulo: 'Consolidado final MOTOS FINAL',
+            descripcion: 'Resultado consolidado del inventario MOTOS FINAL.',
+            formato: 'PDF',
+            icono: <PictureAsPdfOutlinedIcon />,
+            color: '#d32f2f',
+            fondo: '#fff5f5',
+            servicio: () => descargarReporteFinalMotosPdf_SW(empresaId, tomaFisicaInventarioId)
+        },
+        {
+            titulo: 'Consolidado final MOTOS FINAL',
+            descripcion: 'Resultado consolidado del inventario MOTOS FINAL.',
+            formato: 'EXCEL',
+            icono: <TableViewOutlinedIcon />,
+            color: '#2e7d32',
+            fondo: '#f3faf4',
+            servicio: () => descargarReporteFinalMotosExcel_SW(empresaId, tomaFisicaInventarioId)
+        },
+///accesorios
+
+         {
+            titulo: 'Consolidado final ACCESORIOS',
+            descripcion: 'Resultado consolidado del inventario ACCESORIOS.',
+            formato: 'PDF',
+            icono: <PictureAsPdfOutlinedIcon />,
+            color: '#d32f2f',
+            fondo: '#fff5f5',
+            servicio: () => descargarReporteAccesoriosMotosPdf_SW(empresaId, tomaFisicaInventarioId)
+        },
+        {
+            titulo: 'Consolidado final ACCESORIOS',
+            descripcion: 'Resultado consolidado del inventario ACCESORIOS.',
+            formato: 'EXCEL',
+            icono: <TableViewOutlinedIcon />,
+            color: '#2e7d32',
+            fondo: '#f3faf4',
+            servicio: () => descargarReporteAccesoriosMotosExcel_SW(empresaId, tomaFisicaInventarioId)
+        },
+         /// ---
         {
             titulo: 'Consolidado final (TXT)',
             descripcion: 'Resultado consolidado del inventario.',
@@ -136,15 +200,15 @@ const ReportesAuditoriaEmpresasComponent = () => {
         },
         {
             titulo: 'Cierre de toma física',
-            reportes: reportes.slice(3, 5)
+            reportes: reportes.slice(3, 7)
         },
         {
             titulo: 'Consolidación final',
-            reportes: reportes.slice(5, 8)
+            reportes: reportes.slice(7, 11)
         },
         {
             titulo: 'Documentación y reconteo',
-            reportes: reportes.slice(8, 10)
+            reportes: reportes.slice(11, 13)
         }
     ];
 
