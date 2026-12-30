@@ -123,6 +123,7 @@ import ConfiguracionComprasPage from "@/pages/Compras/ConfiguracionComprasPage";
 import SolicitudesCreditoPage from "@/pages/FabricaCredito/SolicitudesCreditoPage";
 import SolicitudCreditoPage from "@/pages/FabricaCredito/SolicitudCreditoPage";
 import SimuladorCuotaPage from "@/pages/FabricaCredito/SimuladorCuotaPage";
+import BuroDemandaPage from "@/pages/FabricaCredito/BuroDemandaPage";
 import DispositivoMarcacionPage from "@/pages/TalentoHumano/DispositivoMarcacion/DispositivoMarcacionPage";
 import MantenimientoGestores from "@/pages/modulo-matriculacion/pages/MantenimientoGestores";
 import LiquidacionesPage from "@/pages/TalentoHumano/Liquidaciones/LiquidacionesPage";
@@ -162,6 +163,7 @@ export const routes = [
   { path: "/fabrica-credito", element: <SolicitudesCreditoPage /> },
   { path: "/fabrica-credito/solicitud/:id", element: <SolicitudCreditoPage /> },
   { path: "/fabrica-credito-simulador", element: <SimuladorCuotaPage /> },
+  { path: "/fabrica-credito-buro", element: <BuroDemandaPage /> },
   { path: "/subir-inventario-open", element: <IndexSubirInventarioOpen /> },
   { path: "/premio-mastermoto", element: <RevisionPremiosIndex /> },
   { path: "/entregar-premio", element: <ConfirmarEntregaPremioCliente /> },
