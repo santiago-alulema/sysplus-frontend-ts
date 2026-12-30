@@ -50,6 +50,8 @@ export interface EntradaIR {
   anio: number;
   mes: number;
   proyectarVariables: boolean;
+  /** Cierre anual: 12 roles reales, sin proyección. */
+  cierreAnual?: boolean;
   empleados: EmpleadoIRIn[];
   observacion?: string;
 }

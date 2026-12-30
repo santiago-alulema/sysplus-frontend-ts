@@ -40,11 +40,12 @@ export const importarTabla = (archivo: File) => {
 
 // ---- Cálculo
 export const descargarPlantilla = () => request<Blob>('get', `${BASE}/plantilla`, undefined, undefined, true);
-export const prepararIR = (anio: number, mes: number, proyectarVariables: boolean, archivo?: File | null) => {
+export const prepararIR = (anio: number, mes: number, proyectarVariables: boolean, archivo?: File | null, cierreAnual = false) => {
   const form = new FormData();
   form.append('anio', String(anio));
   form.append('mes', String(mes));
   form.append('proyectarVariables', String(proyectarVariables));
+  form.append('cierreAnual', String(cierreAnual));
   if (archivo) form.append('archivoGastos', archivo);
   return postArchivo<ResultadoIR>(`${BASE}/preparar`, form);
 };

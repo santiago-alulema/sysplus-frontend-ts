@@ -5,6 +5,7 @@ import {
   Avatar,
   Box,
   Button,
+  Checkbox,
   Chip,
   CircularProgress,
   Collapse,
@@ -98,6 +99,7 @@ const ImpuestoRentaPage = () => {
   const [anio, setAnio] = useState(hoy.getFullYear());
   const [mes, setMes] = useState(hoy.getMonth() + 1);
   const [proyectarVariables, setProyectarVariables] = useState(false);
+  const [cierreAnual, setCierreAnual] = useState(false);
   const [archivo, setArchivo] = useState<File | null>(null);
   const [preparando, setPreparando] = useState(false);
 
@@ -156,7 +158,7 @@ const ImpuestoRentaPage = () => {
   const preparar = async () => {
     setPreparando(true);
     try {
-      aplicar(await prepararIR(anio, mes, proyectarVariables, archivo));
+      aplicar(await prepararIR(anio, mes, proyectarVariables, archivo, cierreAnual));
       setVer('descontar');
     } catch {
       /* el error ya se mostró */
@@ -197,6 +199,7 @@ const ImpuestoRentaPage = () => {
       setAnio(r.entrada.anio);
       setMes(r.entrada.mes);
       setProyectarVariables(r.entrada.proyectarVariables);
+      setCierreAnual(!!r.entrada.cierreAnual);
       setVista(0);
     } catch {
       /* el error ya se mostró */
@@ -222,8 +225,8 @@ const ImpuestoRentaPage = () => {
             <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems={{ md: 'center' }}>
               <TextField size="small" type="number" label="Año" value={anio} sx={{ width: { md: 110 } }}
                 onChange={(e) => setAnio(Number(e.target.value))} />
-              <TextField size="small" select label="Retener desde" value={mes} sx={{ width: { md: 170 } }}
-                helperText={`${mesesRestantes} mes(es) para retener`}
+              <TextField size="small" select label="Retener desde" value={cierreAnual ? 12 : mes} sx={{ width: { md: 170 } }} disabled={cierreAnual}
+                helperText={cierreAnual ? 'Enero a diciembre (roles reales)' : `${mesesRestantes} mes(es) para retener`}
                 onChange={(e) => setMes(Number(e.target.value))}>
                 {MESES.map((m, i) => <MenuItem key={m} value={i + 1}>{m}</MenuItem>)}
               </TextField>
@@ -242,8 +245,12 @@ const ImpuestoRentaPage = () => {
                 Plantilla
               </Button>
               <Tooltip title="Además del sueldo, proyecta el promedio mensual de comisiones, horas extras y bonos del año">
-                <FormControlLabel sx={{ m: 0 }} control={<Switch size="small" checked={proyectarVariables}
+                <FormControlLabel sx={{ m: 0 }} control={<Switch size="small" checked={proyectarVariables && !cierreAnual} disabled={cierreAnual}
                   onChange={(e) => setProyectarVariables(e.target.checked)} />} label="Proyectar variables" />
+              </Tooltip>
+              <Tooltip title="Usa los 12 roles reales del año (incluye a quienes salieron), sin proyectar nada. Muestra el saldo que falta retener o lo retenido de más.">
+                <FormControlLabel sx={{ m: 0 }} control={<Checkbox size="small" checked={cierreAnual}
+                  onChange={(e) => setCierreAnual(e.target.checked)} />} label="Cierre anual" />
               </Tooltip>
               <Box sx={{ flex: 1 }} />
               <Button variant="contained" size="large" disabled={preparando} onClick={preparar}
@@ -252,7 +259,9 @@ const ImpuestoRentaPage = () => {
               </Button>
             </Stack>
             <Typography variant="caption" color="text.secondary">
-              Lo pagado de enero a {mes > 1 ? MESES[mes - 2].toLowerCase() : '—'} se toma de los roles de Openbravo; desde {MESES[mes - 1].toLowerCase()} se proyecta el sueldo actual.
+              {cierreAnual
+                ? `Cierre anual ${anio}: se toman los roles reales de enero a diciembre de Openbravo, sin proyección, incluidos quienes salieron en el año.`
+                : `Lo pagado de enero a ${mes > 1 ? MESES[mes - 2].toLowerCase() : '—'} se toma de los roles de Openbravo; desde ${MESES[mes - 1].toLowerCase()} se proyecta el sueldo actual.`}
             </Typography>
           </Paper>
 
@@ -275,8 +284,8 @@ const ImpuestoRentaPage = () => {
                 <Kpi titulo="Sin formulario" valor={res.sinFormulario} color="warning" detalle="Calculados sin rebaja" />
                 <Kpi titulo="Impuesto anual" valor={`$ ${money(res.totalImpuestoAnual)}`} color="error" detalle={`Año ${res.entrada.anio}`} />
                 <Kpi titulo="A descontar" valor={res.aDescontar} destacado detalle="colaboradores con retención" />
-                <Kpi titulo="Retención mensual" valor={`$ ${money(res.totalRetencionMensual)}`} destacado color="warning"
-                  detalle={`desde ${MESES[res.entrada.mes - 1].toLowerCase()} · ${12 - res.entrada.mes + 1} meses`} />
+                <Kpi titulo={res.entrada.cierreAnual ? 'Saldo a retener' : 'Retención mensual'} valor={`$ ${money(res.totalRetencionMensual)}`} destacado color="warning"
+                  detalle={res.entrada.cierreAnual ? `cierre anual ${res.entrada.anio}` : `desde ${MESES[res.entrada.mes - 1].toLowerCase()} · ${12 - res.entrada.mes + 1} meses`} />
               </Stack>
 
               {res.advertencias.length > 0 && (
@@ -313,7 +322,7 @@ const ImpuestoRentaPage = () => {
                         <TableCell align="right">Rebaja</TableCell>
                         <TableCell align="right">Impuesto</TableCell>
                         <TableCell align="right">Retenido</TableCell>
-                        <TableCell align="right">Retención mensual</TableCell>
+                        <TableCell align="right">{res.entrada.cierreAnual ? 'Saldo a retener' : 'Retención mensual'}</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -415,7 +424,7 @@ const ImpuestoRentaPage = () => {
               <Divider />
               <Paso n={1} titulo="Ingresos del año" total={`$ ${money(detalle.totalIngresos)}`}>
                 En roles ({detalle.datos.mesesConRol} meses): $ {money(detalle.datos.ingresosAcumulados)}<br />
-                Proyectado: {res.entrada.proyectarVariables ? `(sueldo ${money(detalle.datos.sueldoProyectado)} + variables ${money(detalle.datos.variablesPromedio)})` : `sueldo ${money(detalle.datos.sueldoProyectado)}`} × {detalle.mesesRestantes} meses = $ {money(detalle.ingresosProyectados)}
+                {!res.entrada.cierreAnual && <>Proyectado: {res.entrada.proyectarVariables ? `(sueldo ${money(detalle.datos.sueldoProyectado)} + variables ${money(detalle.datos.variablesPromedio)})` : `sueldo ${money(detalle.datos.sueldoProyectado)}`} × {detalle.mesesRestantes} meses = $ {money(detalle.ingresosProyectados)}</>}
                 {detalle.datos.ingresosOtrosEmpleadores > 0 && <><br />Otros empleadores: $ {money(detalle.datos.ingresosOtrosEmpleadores)}</>}
               </Paso>
               <Paso n={2} titulo="(−) Aporte personal IESS" total={`$ ${money(detalle.totalAporteIess)}`}>
@@ -433,7 +442,11 @@ const ImpuestoRentaPage = () => {
                 (−) Ya retenido: $ {money(detalle.datos.retenidoAcumulado)} → saldo $ {money(detalle.saldo)}
               </Paso>
               <Box sx={(t) => ({ mt: 1, p: 2, borderRadius: 2, bgcolor: detalle.debeDescontar ? alpha(t.palette.warning.main, 0.15) : 'action.hover' })}>
-                <Typography variant="caption" color="text.secondary">Retención mensual desde {MESES[res.entrada.mes - 1].toLowerCase()} ({detalle.mesesRestantes} meses)</Typography>
+                <Typography variant="caption" color="text.secondary">
+                  {res.entrada.cierreAnual
+                    ? (detalle.retenidoEnExceso > 0 ? `Cierre anual: retenido de más $ ${money(detalle.retenidoEnExceso)}` : 'Cierre anual: saldo que falta retener')
+                    : `Retención mensual desde ${MESES[res.entrada.mes - 1].toLowerCase()} (${detalle.mesesRestantes} meses)`}
+                </Typography>
                 <Typography sx={{ fontSize: 26, fontWeight: 800 }}>$ {money(detalle.retencionMensual)}</Typography>
               </Box>
               {detalle.observaciones.length > 0 && (
