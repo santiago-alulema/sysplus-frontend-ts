@@ -88,24 +88,16 @@ const ReportesAuditoriaEmpresasComponent = () => {
             fondo: '#fff5f5',
             servicio: () => descargarReporteFinalPdfServicioWeb(empresaId, tomaFisicaInventarioId)
         },
-         {
-            titulo: 'Consolidado final MOTOS CIERRE',
-            descripcion: 'Resultado consolidado del inventario MOTOS CIERRE.',
-            formato: 'PDF',
-            icono: <PictureAsPdfOutlinedIcon />,
-            color: '#d32f2f',
-            fondo: '#fff5f5',
-            servicio: () => descargarReporteCierreMotosPdf_SW(empresaId, tomaFisicaInventarioId)
-        },
-        {
-            titulo: 'Consolidado final MOTOS CIERRE',
-            descripcion: 'Resultado consolidado del inventario MOTOS CIERRE.',
-            formato: 'EXCEL',
-            icono: <TableViewOutlinedIcon />,
-            color: '#2e7d32',
-            fondo: '#f3faf4',
-            servicio: () => descargarReporteCierreMotosExcel_SW(empresaId, tomaFisicaInventarioId)
-        },
+         
+        // {
+        //     titulo: 'Consolidado final MOTOS CIERRE',
+        //     descripcion: 'Resultado consolidado del inventario MOTOS CIERRE.',
+        //     formato: 'EXCEL',
+        //     icono: <TableViewOutlinedIcon />,
+        //     color: '#2e7d32',
+        //     fondo: '#f3faf4',
+        //     servicio: () => descargarReporteCierreMotosExcel_SW(empresaId, tomaFisicaInventarioId)
+        // },
         {
             titulo: 'Consolidado final',
             descripcion: 'Resultado consolidado del inventario.',

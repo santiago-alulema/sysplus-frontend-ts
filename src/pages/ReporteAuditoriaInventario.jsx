@@ -36,6 +36,7 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import DownloadingIcon from '@mui/icons-material/Downloading';
+import { showAlert } from '@/utils/modalAlerts.js';
 const ReporteAuditoriaInventario = () => {
     const [userLogin, setUserLogin] = useState({});
     const [dataReporte, setDataReporte] = useState([])
@@ -133,6 +134,16 @@ const ReporteAuditoriaInventario = () => {
         manejoMensajes(functionThatReturnPromise, "DESCARGANDO ACTA ...")
     }
 
+    const  descargarActaAuditoriaCierre = async () => {
+        await descargarReporteCierreMotosPdf_SW(seleccionarAgencia, "Ciego");
+        showAlert({
+            title: "Descarga",
+            message:"Se descargo el reporte existosamente",
+            type:"success"
+        });
+    }
+
+    
     
 
     const descargarReporteItemsOpen = () => {
@@ -319,12 +330,27 @@ const ReporteAuditoriaInventario = () => {
                                     color="error"
                                     onClick={(e) => descargarActaAuditoria("ciego")}
                                 >5. ACTA ENTREGA RESULTADOS</Button>
+                                 <Button size="large"
+                                    variant="contained"
+                                    fullWidth
+                                    startIcon={<PictureAsPdfIcon />}
+                                    color="error"
+                                    onClick={(e) => descargarActaAuditoriaCierre()}
+                                >6. REPORTE MOTOS AL CIERRE</Button>
                             </Stack>
                         </AccordionDetails>
                     </Accordion>
                 </Grid>
 
-
+{/* {
+            titulo: 'Consolidado final MOTOS CIERRE',
+            descripcion: 'Resultado consolidado del inventario MOTOS CIERRE.',
+            formato: 'PDF',
+            icono: <PictureAsPdfOutlinedIcon />,
+            color: '#d32f2f',
+            fondo: '#fff5f5',
+            servicio: () => descargarReporteCierreMotosPdf_SW(empresaId, tomaFisicaInventarioId)
+        }, */}
                 <Grid item sm={2}>
                 </Grid>
             </Grid>
